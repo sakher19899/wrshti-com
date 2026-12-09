@@ -64,9 +64,14 @@ export const metadata: Metadata = {
   },
   generator: "v0.app",
   icons: {
-    icon: "/icon.svg",
-    apple: "/apple-icon.jpg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
+  manifest: "/site.webmanifest",
 }
 
 export const viewport: Viewport = {
@@ -105,6 +110,7 @@ export default function RootLayout({
               name: "مركز الهندسة الفاخرة لصيانة السيارات",
               alternateName: ["الهندسة الفاخرة", "Luxury Engineering", "ورشتي"],
               image: "https://www.wrshti.com/og-image.jpg",
+              logo: "https://www.wrshti.com/icon-512.png",
               geo: { "@type": "GeoCoordinates", latitude: 24.6995167, longitude: 46.6548495 },
               hasMap: "https://maps.app.goo.gl/k3i1XvGZmLywMFH56",
               sameAs: ["https://maps.app.goo.gl/k3i1XvGZmLywMFH56"],

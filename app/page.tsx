@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
+import { SpecialtyServices } from "@/components/specialty-services"
 import { AreasSection } from "@/components/areas-section"
 import { WhyUsSection } from "@/components/why-us-section"
 import { FaqSection } from "@/components/faq-section"
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <ServicesSection />
+        <SpecialtyServices />
         <AreasSection />
         <WhyUsSection />
         <FaqSection />

@@ -8,6 +8,9 @@ import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { serviceExtra, serviceSteps } from "@/lib/service-extra"
+import { northAreas, westAreas } from "@/lib/areas-data"
+import { SignsSection, StepsSection, VisitCenterSection, FaqBlock, LinksGrid } from "@/components/page-extras"
 
 // Slugs can arrive encoded once, twice, or not at all depending on the host.
 function decodeSlug(slug: string) {
@@ -67,12 +70,19 @@ export default async function ServicePage({ params }: Props) {
     notFound()
   }
 
-  const otherServices = services.filter((s) => s.slug !== decodedSlug).slice(0, 4)
+  const index = services.findIndex((s) => s.slug === decodedSlug)
+  // Rotate through the list so every page links to different services
+  const otherServices = [1, 2, 3, 4].map((k) => services[(index + k) % services.length])
+  const extra = serviceExtra[service.slug]
+  const areaLinks = [...westAreas.slice(0, 4), ...northAreas.slice(0, 6)].map((a) => ({
+    href: `/مناطق/${a.slug}`,
+    label: `${service.title} - ${a.name}`,
+  }))
 
   return (
     <>
       <Header />
-      <main className="pt-32">
+      <main>
         {/* Hero Section */}
         <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-[#111413] via-[#1d2421] to-[#111413]">
@@ -98,7 +108,7 @@ export default async function ServicePage({ params }: Props) {
               <div>
                 <div className="inline-flex items-center gap-2 bg-[#17a673]/20 text-[#17a673] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
                   <service.icon className="h-3 w-3 sm:h-4 sm:w-4" />
-                  خدمة متنقلة
+                  في المركز أو في موقعك
                 </div>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-white mb-4 sm:mb-6 leading-tight">
                   {service.title}
@@ -136,7 +146,7 @@ export default async function ServicePage({ params }: Props) {
                 <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
                   <Image
                     src={service.image || "/placeholder.svg"}
-                    alt={service.title}
+                    alt={`${service.title} - مركز الهندسة الفاخرة لصيانة السيارات في الرياض`}
                     width={600}
                     height={400}
                     className="w-full h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px] object-cover"
@@ -171,6 +181,20 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {extra && <SignsSection title={`متى تحتاج ${service.title}؟`} signs={extra.signs} />}
+
+        <StepsSection title="كيف نقدم الخدمة؟" steps={serviceSteps} />
+
+        <VisitCenterSection
+          photoIndex={index}
+          heading={`${service.title} في مركز الهندسة الفاخرة`}
+          text={`يمكنك إحضار سيارتك إلى مركزنا في صناعية المهيلب حيث الرافعات وأجهزة الفحص، أو طلب الورشة المتنقلة لتصل إليك في شمال وغرب الرياض. اتصل قبل الحضور لنجهز لك الموعد.`}
+        />
+
+        {extra && <FaqBlock title={`أسئلة شائعة عن ${service.title}`} items={extra.faqs} />}
+
+        <LinksGrid title={`${service.title} في أحياء الرياض`} links={areaLinks} />
 
         {/* CTA Section */}
         <section className="py-12 sm:py-16 md:py-20 relative overflow-hidden">

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import { Phone, MessageCircle, Home, Wrench } from "lucide-react"
+import { Phone, MessageCircle, Home } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -27,9 +27,13 @@ export default function NotFound() {
           <div className="absolute bottom-0 -right-20 w-96 h-96 bg-[#e8b220]/10 rounded-full blur-[100px]" />
         </div>
         <div className="container mx-auto px-4 py-20 md:py-28 relative text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#17a673] to-[#0b6e4a] shadow-xl shadow-[#17a673]/30 mb-8">
-            <Wrench className="h-10 w-10 text-white" />
-          </div>
+          <img
+            src="/logo.svg"
+            alt="شعار مركز الهندسة الفاخرة"
+            width={88}
+            height={88}
+            className="mx-auto w-20 h-20 rounded-2xl shadow-xl shadow-[#17a673]/30 mb-8"
+          />
           <p className="text-7xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-l from-[#17a673] to-[#e8b220] mb-4">
             404
           </p>

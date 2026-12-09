@@ -1,33 +1,23 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    @media (prefers-color-scheme: light) {
-      .background { fill: #0b6e4a; }
-      .foreground { fill: white; }
-      .accent { fill: #17a673; }
-    }
-    @media (prefers-color-scheme: dark) {
-      .background { fill: #17a673; }
-      .foreground { fill: #111413; }
-      .accent { fill: white; }
-    }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#17a673"/>
-      <stop offset="100%" style="stop-color:#0b6e4a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2a25"/>
+      <stop offset="1" stop-color="#0a0d0c"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c08a"/>
+      <stop offset="1" stop-color="#0b6e4a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5cd5a"/>
+      <stop offset="0.5" stop-color="#e8b220"/>
+      <stop offset="1" stop-color="#b87a00"/>
     </linearGradient>
   </defs>
-  <rect class="background" width="180" height="180" rx="40" fill="url(#bgGradient)"/>
-  <!-- Wrench icon representing car repair -->
-  <g transform="translate(30, 30) scale(0.67)">
-    <!-- Wrench body -->
-    <path class="foreground" d="M160 40c0-11-9-20-20-20-8.5 0-15.8 5.3-18.7 12.8L58.7 95.4c-2.9-1.5-6.2-2.4-9.7-2.4-11 0-20 9-20 20s9 20 20 20c8.5 0 15.8-5.3 18.7-12.8l62.6-62.6c2.9 1.5 6.2 2.4 9.7 2.4 11 0 20-9 20-20z" fill="white"/>
-    <!-- Car outline -->
-    <path class="foreground" d="M35 140h110c5.5 0 10-4.5 10-10v-25c0-5.5-4.5-10-10-10h-10l-15-25c-2-3.3-5.5-5-9.5-5h-41c-4 0-7.5 1.7-9.5 5l-15 25H35c-5.5 0-10 4.5-10 10v25c0 5.5 4.5 10 10 10z" stroke="white" stroke-width="6" fill="none"/>
-    <!-- Wheels -->
-    <circle class="foreground" cx="55" cy="145" r="15" fill="white"/>
-    <circle cx="55" cy="145" r="8" fill="#0b6e4a"/>
-    <circle class="foreground" cx="125" cy="145" r="15" fill="white"/>
-    <circle cx="125" cy="145" r="8" fill="#0b6e4a"/>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="url(#gold)" stroke-width="30"/>
+  <circle cx="256" cy="256" r="196" fill="url(#green)"/>
+  <g transform="translate(256 256) scale(14) translate(-12 -12)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
   </g>
 </svg>

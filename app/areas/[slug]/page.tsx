@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { services } from "@/lib/services-data"
+import { StepsSection, VisitCenterSection, FaqBlock, LinksGrid } from "@/components/page-extras"
 
 // Slugs can arrive encoded once, twice, or not at all depending on the host.
 function decodeSlug(slug: string) {
@@ -70,11 +72,50 @@ export default async function AreaPage({ params }: Props) {
 
   const isNorthArea = northAreas.some((a) => a.slug === decodedSlug)
   const otherAreas = (isNorthArea ? northAreas : westAreas).filter((a) => a.slug !== decodedSlug).slice(0, 4)
+  const areaIndex = allAreas.findIndex((a) => a.slug === decodedSlug)
+  const isMain = "isMain" in area && Boolean(area.isMain)
+  const region = isNorthArea ? "شمال الرياض" : "غرب الرياض"
+  const serviceLinks = services.map((s) => ({ href: `/خدمات/${s.slug}`, label: s.title }))
+  const areaSteps = [
+    { title: "اتصل أو راسلنا", desc: `أخبرنا بموقعك في ${area.name} ونوع السيارة والمشكلة.` },
+    { title: "نصلك أو تزورنا", desc: `ترسل لك الورشة المتنقلة إلى ${area.name}، أو تحضر السيارة إلى المركز رقم 4.` },
+    { title: "فحص وتشخيص", desc: "نفحص السيارة بالكمبيوتر ونوضح لك العطل والتكلفة قبل البدء." },
+    { title: "إصلاح وتجربة", desc: "ننفذ الإصلاح ونجرب السيارة معك للتأكد من النتيجة." },
+  ]
+  const areaFaqs = isMain
+    ? [
+        {
+          q: "أين يقع مركز الهندسة الفاخرة بالضبط؟",
+          a: "في المركز رقم 4 بصناعية المهيلب، حي أم الحمام الشرقي في الرياض. افتح الخريطة من زر الاتجاهات في هذه الصفحة.",
+        },
+        {
+          q: "ما أوقات العمل؟",
+          a: "يومياً من 9 صباحاً حتى 9 مساءً. يُفضل الاتصال على 0505557816 قبل الحضور.",
+        },
+        {
+          q: "هل يمكنني انتظار السيارة في المركز؟",
+          a: "نعم في أغلب الخدمات السريعة مثل الفحص وتغيير الزيت والفحمات، ونخبرك بالمدة المتوقعة مسبقاً.",
+        },
+      ]
+    : [
+        {
+          q: `هل تصل الورشة المتنقلة إلى ${area.name}؟`,
+          a: `نعم، نخدم ${area.name} ضمن أحياء ${region}. اتصل على 0505557816 وأخبرنا بموقعك.`,
+        },
+        {
+          q: `كم يستغرق الوصول إلى ${area.name}؟`,
+          a: "نحرص على الوصول بأسرع وقت، والمدة تعتمد على موقعك والزحام وقت الطلب، ونعطيك وقتاً تقريبياً عند الاتصال.",
+        },
+        {
+          q: "هل يمكنني إحضار السيارة إلى المركز بدلاً من ذلك؟",
+          a: "نعم، مركزنا في صناعية المهيلب بحي أم الحمام الشرقي، ومجهز برافعات وأجهزة فحص للأعمال التي تحتاج ورشة.",
+        },
+      ]
 
   return (
     <>
       <Header />
-      <main className="pt-32">
+      <main>
         {/* Hero Section */}
         <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-[#111413] via-[#1d2421] to-[#111413]">
@@ -161,6 +202,22 @@ export default async function AreaPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        <StepsSection title={`كيف نخدمك في ${area.name}؟`} steps={areaSteps} />
+
+        <VisitCenterSection
+          photoIndex={areaIndex}
+          heading={isMain ? "مقرنا في أم الحمام الشرقي" : `قريبون من ${area.name}`}
+          text={
+            isMain
+              ? "زورونا في مركز الهندسة الفاخرة لصيانة السيارات: صالة صيانة مجهزة بالرافعات وأجهزة فحص الكمبيوتر لكل أنواع السيارات."
+              : `مركزنا في صناعية المهيلب بأم الحمام الشرقي، ومنه تنطلق الورشة المتنقلة إلى ${area.name} وباقي أحياء ${region}. للأعمال الكبيرة يمكنك إحضار سيارتك إلى المركز.`
+          }
+        />
+
+        <LinksGrid title={`جميع خدماتنا لسكان ${area.name}`} links={serviceLinks} tone="slate" />
+
+        <FaqBlock title={`أسئلة شائعة - ${area.name}`} items={areaFaqs} />
 
         {/* CTA Section */}
         <section className="py-12 sm:py-16 md:py-20 relative overflow-hidden">

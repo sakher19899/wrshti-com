@@ -8,6 +8,9 @@ const serviceLinks = [
   { slug: "تغيير-فحمات", title: "تغيير فحمات ومقصات" },
   { slug: "توضيب-قير", title: "توضيب قير ومكينة" },
   { slug: "سمكرة-ودهان", title: "سمكرة ودهان" },
+  { slug: "صيانة-مرسيدس", title: "صيانة مرسيدس" },
+  { slug: "صيانة-بي-ام-دبليو", title: "صيانة بي إم دبليو" },
+  { slug: "فحص-السيارة-قبل-الشراء", title: "فحص السيارة قبل الشراء" },
 ]
 
 const areaLinks = [
@@ -46,9 +49,13 @@ export function Footer() {
           {/* Logo & About */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3 mb-4 sm:mb-6">
-              <div className="bg-gradient-to-l from-[#17a673] to-[#0b6e4a] p-2.5 sm:p-3 rounded-lg sm:rounded-xl shadow-lg shadow-[#17a673]/30">
-                <Wrench className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
-              </div>
+              <img
+                src="/logo.svg"
+                alt="شعار مركز الهندسة الفاخرة"
+                width={52}
+                height={52}
+                className="h-11 w-11 sm:h-13 sm:w-13 rounded-xl shadow-lg shadow-[#17a673]/20"
+              />
               <div>
                 <span className="font-black text-lg sm:text-xl text-white block">مركز الهندسة الفاخرة</span>
                 <span className="text-[10px] sm:text-xs text-[#e8b220]">لصيانة السيارات · Luxury Engineering</span>

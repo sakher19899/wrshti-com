@@ -144,9 +144,13 @@ export function Header() {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16 md:h-18">
             <a href="/" onClick={(e) => scrollToSection(e, "/#hero")} className="flex items-center gap-3 group">
-              <div className="relative bg-gradient-to-br from-[#17a673] to-[#0b6e4a] p-2.5 rounded-xl shadow-lg transform group-hover:scale-105 transition-transform duration-300">
-                <Wrench className="h-5 w-5 text-white" />
-              </div>
+              <img
+                src="/logo.svg"
+                alt="شعار مركز الهندسة الفاخرة"
+                width={44}
+                height={44}
+                className="h-10 w-10 md:h-11 md:w-11 rounded-xl shadow-lg transform group-hover:scale-105 transition-transform duration-300"
+              />
               <div className="flex flex-col">
                 <span className="font-extrabold text-base sm:text-lg md:text-xl leading-tight text-white group-hover:text-[#17a673] transition-colors">
                   الهندسة الفاخرة
