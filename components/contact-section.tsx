@@ -1,0 +1,517 @@
+"use client"
+
+import { useState } from "react"
+import {
+  Phone,
+  MessageCircle,
+  MapPin,
+  Clock,
+  Sparkles,
+  CheckCircle,
+  Car,
+  Wrench,
+  Navigation,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+
+const carBrands = [
+  "تويوتا",
+  "لكزس",
+  "نيسان",
+  "هوندا",
+  "هيونداي",
+  "كيا",
+  "شيفروليه",
+  "فورد",
+  "جي إم سي",
+  "دودج",
+  "جيب",
+  "مرسيدس",
+  "بي إم دبليو",
+  "أودي",
+  "بورش",
+  "مازدا",
+  "ميتسوبيشي",
+  "ام جي",
+  "شانجان",
+  "جيلي",
+  "هافال",
+  "أخرى",
+]
+
+const services = [
+  "تغيير زيت",
+  "فحص كمبيوتر",
+  "كهربائي سيارات",
+  "تبديل بطارية",
+  "تنظيف ثروتل",
+  "برمجة سيارات",
+  "تبديل بواجي",
+  "فحص شامل",
+  "صيانة فرامل",
+  "تعبئة فريون",
+  "تغيير فلاتر",
+  "إصلاح عطل",
+]
+
+const areas = [
+  "حي الملقا",
+  "حي الياسمين",
+  "حي النرجس",
+  "حي العارض",
+  "حي القيروان",
+  "حي الصحافة",
+  "حي النخيل",
+  "حي الوادي",
+  "أم الحمام الشرقي",
+  "أم الحمام الغربي",
+  "صناعية أم الحمام",
+  "حي الدرعية",
+  "حي السويدي",
+  "حي ظهرة لبن",
+  "حي العريجاء",
+  "أخرى",
+]
+
+export function ContactSection() {
+  const [step, setStep] = useState(1)
+  const [formData, setFormData] = useState({
+    carBrand: "",
+    service: "",
+    area: "",
+    urgency: "",
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleSelection = (field: keyof typeof formData, value: string) => {
+    setFormData({ ...formData, [field]: value })
+    if (step < 4) {
+      setTimeout(() => setStep(step + 1), 300)
+    }
+  }
+
+  const resetForm = () => {
+    setFormData({ carBrand: "", service: "", area: "", urgency: "" })
+    setStep(1)
+  }
+
+  const handleSubmit = () => {
+    setIsSubmitting(true)
+    const message = `طلب خدمة ورشة متنقلة:
+━━━━━━━━━━━━━━━
+🚗 السيارة: ${formData.carBrand}
+🔧 الخدمة: ${formData.service}
+📍 الحي: ${formData.area}
+⏰ الاستعجال: ${formData.urgency}
+━━━━━━━━━━━━━━━`
+
+    setTimeout(() => {
+      window.open(`https://wa.me/966562209221?text=${encodeURIComponent(message)}`, "_blank")
+      setIsSubmitting(false)
+    }, 500)
+  }
+
+  const nextStep = () => setStep((prev) => Math.min(prev + 1, 4))
+  const prevStep = () => setStep((prev) => Math.max(prev - 1, 1))
+
+  const isStepComplete = (stepNum: number) => {
+    switch (stepNum) {
+      case 1:
+        return formData.carBrand !== ""
+      case 2:
+        return formData.service !== ""
+      case 3:
+        return formData.area !== ""
+      case 4:
+        return formData.urgency !== ""
+      default:
+        return false
+    }
+  }
+
+  const isFormValid = formData.carBrand && formData.service && formData.area && formData.urgency
+
+  const progressPercentage =
+    [formData.carBrand, formData.service, formData.area, formData.urgency].filter(Boolean).length * 25
+
+  const contactInfo = [
+    { icon: Phone, title: "اتصل بنا", value: "0562209221", href: "tel:0562209221", color: "from-blue-500 to-cyan-500" },
+    {
+      icon: MessageCircle,
+      title: "واتساب",
+      value: "راسلنا الآن",
+      href: "https://wa.me/966562209221",
+      color: "from-green-500 to-emerald-500",
+    },
+    {
+      icon: MapPin,
+      title: "منطقة الخدمة",
+      value: "شمال وغرب الرياض",
+      href: "#areas",
+      color: "from-rose-500 to-pink-500",
+    },
+    { icon: Clock, title: "ساعات العمل", value: "24 ساعة / 7 أيام", href: "#", color: "from-amber-500 to-orange-500" },
+  ]
+
+  const steps = [
+    { num: 1, title: "السيارة", icon: Car },
+    { num: 2, title: "الخدمة", icon: Wrench },
+    { num: 3, title: "الموقع", icon: Navigation },
+    { num: 4, title: "الوقت", icon: Clock },
+  ]
+
+  return (
+    <section id="contact" className="py-24 md:py-32 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50">
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#00b4d8]/10 rounded-full blur-[120px] animate-glow-pulse" />
+        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#0077b6]/10 rounded-full blur-[100px] animate-glow-pulse delay-500" />
+      </div>
+
+      <div className="container mx-auto px-4 relative">
+        <div className="text-center mb-16">
+          <span className="inline-flex items-center gap-2 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white px-6 py-3 rounded-full text-sm font-bold mb-8 shadow-xl shadow-[#00b4d8]/30">
+            <Sparkles className="h-4 w-4" />
+            تواصل معنا
+          </span>
+          <h2 className="text-4xl md:text-5xl font-black text-[#0f172a] mb-6">
+            اطلب <span className="text-gradient-animated">ورشة متنقلة</span> الآن
+          </h2>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">4 خطوات سهلة فقط - اختر ولا تكتب شيء</p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-10">
+          <Card className="border-0 shadow-2xl bg-white rounded-[2rem] overflow-hidden">
+            <div className="h-2 bg-slate-100 relative overflow-hidden">
+              <div
+                className="absolute inset-y-0 right-0 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] transition-all duration-500 ease-out"
+                style={{ width: `${progressPercentage}%` }}
+              />
+            </div>
+            <CardContent className="p-6 md:p-8">
+              {/* Progress Steps */}
+              <div className="flex items-center justify-between mb-8 px-2">
+                {steps.map((s, index) => (
+                  <div key={s.num} className="flex items-center">
+                    <button
+                      onClick={() => setStep(s.num)}
+                      className={`flex flex-col items-center gap-2 transition-all duration-300 ${
+                        step === s.num ? "scale-110" : ""
+                      }`}
+                      disabled={!isStepComplete(s.num - 1) && s.num > 1 && !isStepComplete(s.num)}
+                    >
+                      <div
+                        className={`w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                          isStepComplete(s.num)
+                            ? "bg-gradient-to-l from-emerald-500 to-green-500 text-white shadow-lg shadow-emerald-500/30"
+                            : step === s.num
+                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white shadow-lg shadow-[#00b4d8]/30"
+                              : "bg-slate-100 text-slate-400"
+                        }`}
+                      >
+                        {isStepComplete(s.num) ? <CheckCircle className="h-6 w-6" /> : <s.icon className="h-6 w-6" />}
+                      </div>
+                      <span className={`text-xs font-bold ${step === s.num ? "text-[#0077b6]" : "text-slate-400"}`}>
+                        {s.title}
+                      </span>
+                    </button>
+                    {index < steps.length - 1 && (
+                      <div
+                        className={`w-8 md:w-12 h-1 mx-1 rounded-full transition-all duration-300 ${
+                          isStepComplete(s.num) ? "bg-emerald-500" : "bg-slate-200"
+                        }`}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Step Content */}
+              <div className="min-h-[320px]">
+                {/* Step 1: Car Brand */}
+                {step === 1 && (
+                  <div className="animate-in fade-in slide-in-from-left-4 duration-300">
+                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
+                      <Car className="h-6 w-6 text-[#00b4d8]" />
+                      اختر نوع سيارتك
+                    </h3>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                      {carBrands.map((brand) => (
+                        <button
+                          key={brand}
+                          type="button"
+                          onClick={() => handleSelection("carBrand", brand)}
+                          className={`p-3 rounded-xl text-sm font-medium transition-all duration-300 border-2 ${
+                            formData.carBrand === brand
+                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-lg shadow-[#00b4d8]/30 scale-105"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 hover:scale-105 active:scale-95"
+                          }`}
+                        >
+                          {brand}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Service */}
+                {step === 2 && (
+                  <div className="animate-in fade-in slide-in-from-left-4 duration-300">
+                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
+                      <Wrench className="h-6 w-6 text-[#00b4d8]" />
+                      اختر الخدمة المطلوبة
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {services.map((service) => (
+                        <button
+                          key={service}
+                          type="button"
+                          onClick={() => handleSelection("service", service)}
+                          className={`p-4 rounded-xl text-sm font-bold transition-all duration-300 border-2 ${
+                            formData.service === service
+                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-lg shadow-[#00b4d8]/30 scale-105"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 hover:scale-105 active:scale-95"
+                          }`}
+                        >
+                          {service}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Area */}
+                {step === 3 && (
+                  <div className="animate-in fade-in slide-in-from-left-4 duration-300">
+                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
+                      <Navigation className="h-6 w-6 text-[#00b4d8]" />
+                      اختر حيك أو منطقتك
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {areas.map((area) => (
+                        <button
+                          key={area}
+                          type="button"
+                          onClick={() => handleSelection("area", area)}
+                          className={`p-4 rounded-xl text-sm font-bold transition-all duration-300 border-2 ${
+                            formData.area === area
+                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-lg shadow-[#00b4d8]/30 scale-105"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 hover:scale-105 active:scale-95"
+                          }`}
+                        >
+                          {area}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Urgency */}
+                {step === 4 && (
+                  <div className="animate-in fade-in slide-in-from-left-4 duration-300">
+                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
+                      <Clock className="h-6 w-6 text-[#00b4d8]" />
+                      متى تحتاج الخدمة؟
+                    </h3>
+                    <div className="grid grid-cols-1 gap-4">
+                      <button
+                        type="button"
+                        onClick={() => setFormData({ ...formData, urgency: "عاجل الآن" })}
+                        className={`p-6 rounded-2xl text-lg font-bold transition-all duration-300 border-2 flex items-center justify-center gap-3 ${
+                          formData.urgency === "عاجل الآن"
+                            ? "bg-gradient-to-l from-red-500 to-rose-500 text-white border-transparent shadow-xl shadow-red-500/30 scale-[1.02]"
+                            : "bg-red-50 text-red-600 border-red-200 hover:border-red-400 hover:bg-red-100 hover:scale-[1.02] active:scale-100"
+                        }`}
+                      >
+                        <span className="text-2xl">🚨</span>
+                        عاجل - أحتاجكم الآن
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFormData({ ...formData, urgency: "خلال اليوم" })}
+                        className={`p-6 rounded-2xl text-lg font-bold transition-all duration-300 border-2 flex items-center justify-center gap-3 ${
+                          formData.urgency === "خلال اليوم"
+                            ? "bg-gradient-to-l from-amber-500 to-orange-500 text-white border-transparent shadow-xl shadow-amber-500/30 scale-[1.02]"
+                            : "bg-amber-50 text-amber-600 border-amber-200 hover:border-amber-400 hover:bg-amber-100 hover:scale-[1.02] active:scale-100"
+                        }`}
+                      >
+                        <span className="text-2xl">📅</span>
+                        خلال اليوم
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFormData({ ...formData, urgency: "حجز موعد" })}
+                        className={`p-6 rounded-2xl text-lg font-bold transition-all duration-300 border-2 flex items-center justify-center gap-3 ${
+                          formData.urgency === "حجز موعد"
+                            ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-xl shadow-[#00b4d8]/30 scale-[1.02]"
+                            : "bg-blue-50 text-blue-600 border-blue-200 hover:border-blue-400 hover:bg-blue-100 hover:scale-[1.02] active:scale-100"
+                        }`}
+                      >
+                        <span className="text-2xl">🗓️</span>
+                        أريد حجز موعد لاحقاً
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Navigation & Summary */}
+              <div className="mt-6 space-y-4">
+                {/* Summary */}
+                {(formData.carBrand || formData.service || formData.area || formData.urgency) && (
+                  <div className="bg-gradient-to-l from-slate-50 to-slate-100 p-4 rounded-2xl border border-slate-200">
+                    <div className="flex items-center justify-between mb-2">
+                      <p className="text-xs font-bold text-slate-500">اختياراتك:</p>
+                      <button
+                        onClick={resetForm}
+                        className="text-xs text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        إعادة
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {formData.carBrand && (
+                        <span className="bg-white px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 shadow-sm">
+                          {formData.carBrand}
+                        </span>
+                      )}
+                      {formData.service && (
+                        <span className="bg-white px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 shadow-sm">
+                          {formData.service}
+                        </span>
+                      )}
+                      {formData.area && (
+                        <span className="bg-white px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 shadow-sm">
+                          {formData.area}
+                        </span>
+                      )}
+                      {formData.urgency && (
+                        <span
+                          className={`px-3 py-1.5 rounded-lg text-sm font-bold shadow-sm ${
+                            formData.urgency === "عاجل الآن"
+                              ? "bg-red-100 text-red-600"
+                              : formData.urgency === "خلال اليوم"
+                                ? "bg-amber-100 text-amber-600"
+                                : "bg-blue-100 text-blue-600"
+                          }`}
+                        >
+                          {formData.urgency}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Navigation Buttons */}
+                <div className="flex gap-3">
+                  {step > 1 && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={prevStep}
+                      className="flex-1 h-14 rounded-xl text-base font-bold border-2 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 bg-transparent"
+                    >
+                      <ChevronRight className="h-5 w-5 ml-2" />
+                      السابق
+                    </Button>
+                  )}
+
+                  {step < 4 && isStepComplete(step) && (
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      className="flex-1 h-14 rounded-xl text-base font-bold bg-gradient-to-l from-[#00b4d8] to-[#0077b6] hover:opacity-90 text-white shadow-lg shadow-[#00b4d8]/30"
+                    >
+                      التالي
+                      <ChevronLeft className="h-5 w-5 mr-2" />
+                    </Button>
+                  )}
+
+                  {isFormValid && (
+                    <Button
+                      type="button"
+                      onClick={handleSubmit}
+                      disabled={isSubmitting}
+                      className="flex-1 h-14 rounded-xl text-base font-bold bg-gradient-to-l from-emerald-500 to-green-500 hover:opacity-90 text-white shadow-xl shadow-emerald-500/30 disabled:opacity-70"
+                    >
+                      {isSubmitting ? (
+                        <span className="flex items-center gap-2">
+                          <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                          جاري الإرسال...
+                        </span>
+                      ) : (
+                        <>
+                          <MessageCircle className="h-5 w-5 ml-2" />
+                          إرسال عبر واتساب
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Contact Info Cards */}
+          <div className="space-y-6">
+            <div className="relative rounded-[2rem] overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0f172a] to-[#1e293b]">
+                <div className="absolute inset-0 opacity-30 animate-glow-pulse">
+                  <div className="absolute top-0 right-0 w-full h-full bg-[#00b4d8] rounded-full blur-[100px]" />
+                </div>
+                <div
+                  className="absolute inset-0 opacity-10"
+                  style={{
+                    backgroundImage: `radial-gradient(circle, #00b4d8 1px, transparent 1px)`,
+                    backgroundSize: "30px 30px",
+                  }}
+                />
+              </div>
+              <div className="relative p-10 md:p-12 text-center">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] rounded-2xl mb-6 shadow-xl shadow-[#00b4d8]/40 animate-bounce-soft">
+                  <Phone className="h-10 w-10 text-white" />
+                </div>
+                <p className="text-lg text-slate-400 mb-4">للتواصل المباشر</p>
+                <a
+                  href="tel:0562209221"
+                  className="text-5xl md:text-6xl font-black text-gradient hover:opacity-80 transition-opacity block"
+                  dir="ltr"
+                >
+                  0562209221
+                </a>
+                <p className="mt-6 text-slate-400 flex items-center justify-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-emerald-400" />
+                  متاحون على مدار الساعة لخدمتكم
+                </p>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {contactInfo.map((info, index) => (
+                <a key={index} href={info.href} target={info.href.startsWith("http") ? "_blank" : undefined}>
+                  <Card className="group hover:shadow-xl transition-all duration-300 border-2 border-slate-100 hover:border-[#00b4d8]/30 h-full rounded-2xl bg-white overflow-hidden card-hover">
+                    <CardContent className="p-5 flex items-center gap-4">
+                      <div
+                        className={`bg-gradient-to-l ${info.color} p-4 rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                      >
+                        <info.icon className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-slate-500">{info.title}</p>
+                        <p className="font-bold text-[#0f172a]">{info.value}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
