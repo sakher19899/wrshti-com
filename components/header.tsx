@@ -29,6 +29,31 @@ export function Header() {
     }
   }, [])
 
+  // Arriving from another page via /#section: re-align once the page has
+  // settled, since images loading after the initial jump shift the layout.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    const align = () => {
+      const el = document.getElementById(id)
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 80, behavior: "instant" })
+    }
+    align()
+    // Re-align whenever the page grows/shrinks while it is still loading.
+    const ro = new ResizeObserver(align)
+    ro.observe(document.body)
+    const stop = setTimeout(() => ro.disconnect(), 2500)
+    const cancel = () => ro.disconnect()
+    window.addEventListener("wheel", cancel, { once: true, passive: true })
+    window.addEventListener("touchstart", cancel, { once: true, passive: true })
+    return () => {
+      clearTimeout(stop)
+      ro.disconnect()
+      window.removeEventListener("wheel", cancel)
+      window.removeEventListener("touchstart", cancel)
+    }
+  }, [])
+
   useEffect(() => {
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
@@ -39,25 +64,32 @@ export function Header() {
   }
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault()
-    const targetId = href.replace("#", "")
+    const targetId = href.split("#")[1] || "hero"
     const element = document.getElementById(targetId)
-    if (element) {
+    const menuWasOpen = isMenuOpen
+    setIsMenuOpen(false)
+    // On other pages (service/area pages) the section doesn't exist:
+    // let the link navigate to the homepage section.
+    if (!element) return
+    e.preventDefault()
+    // The header is sticky, so an open mobile menu pushes the page down.
+    // Measure after the menu has collapsed (300ms transition) to avoid overshooting.
+    const go = () => {
       const offset = 80
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - offset
+      const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - offset
       window.scrollTo({ top: offsetPosition, behavior: "smooth" })
     }
-    setIsMenuOpen(false)
+    if (menuWasOpen) setTimeout(go, 320)
+    else go()
   }
 
   const navLinks = [
-    { href: "#hero", label: "الرئيسية" },
-    { href: "#services", label: "خدماتنا" },
-    { href: "#areas", label: "مناطق الخدمة" },
-    { href: "#why-us", label: "لماذا نحن" },
-    { href: "#faq", label: "الأسئلة الشائعة" },
-    { href: "#contact", label: "تواصل معنا" },
+    { href: "/#hero", label: "الرئيسية" },
+    { href: "/#services", label: "خدماتنا" },
+    { href: "/#areas", label: "مناطق الخدمة" },
+    { href: "/#why-us", label: "لماذا نحن" },
+    { href: "/#faq", label: "الأسئلة الشائعة" },
+    { href: "/#contact", label: "تواصل معنا" },
   ]
 
   return (
@@ -109,7 +141,7 @@ export function Header() {
       >
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16 md:h-18">
-            <a href="#" onClick={(e) => scrollToSection(e, "#hero")} className="flex items-center gap-3 group">
+            <a href="/" onClick={(e) => scrollToSection(e, "/#hero")} className="flex items-center gap-3 group">
               <div className="relative bg-gradient-to-br from-[#00b4d8] to-[#0077b6] p-2.5 rounded-xl shadow-lg transform group-hover:scale-105 transition-transform duration-300">
                 <Wrench className="h-5 w-5 text-white" />
               </div>
@@ -128,13 +160,13 @@ export function Header() {
                   href={link.href}
                   onClick={(e) => scrollToSection(e, link.href)}
                   className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
-                    activeSection === link.href.replace("#", "")
+                    activeSection === link.href.replace("/#", "")
                       ? "text-white bg-white/10"
                       : "text-slate-300 hover:text-white hover:bg-white/5"
                   }`}
                 >
                   {link.label}
-                  {activeSection === link.href.replace("#", "") && (
+                  {activeSection === link.href.replace("/#", "") && (
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#00b4d8] rounded-full" />
                   )}
                 </a>
@@ -181,7 +213,7 @@ export function Header() {
                   href={link.href}
                   onClick={(e) => scrollToSection(e, link.href)}
                   className={`py-3 px-4 rounded-xl transition-all duration-200 flex items-center gap-3 ${
-                    activeSection === link.href.replace("#", "")
+                    activeSection === link.href.replace("/#", "")
                       ? "text-white bg-white/10"
                       : "text-slate-300 hover:text-white hover:bg-white/5"
                   }`}
@@ -189,7 +221,7 @@ export function Header() {
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      activeSection === link.href.replace("#", "") ? "bg-[#00b4d8]" : "bg-slate-500"
+                      activeSection === link.href.replace("/#", "") ? "bg-[#00b4d8]" : "bg-slate-500"
                     }`}
                   />
                   {link.label}

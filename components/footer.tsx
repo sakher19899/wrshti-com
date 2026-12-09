@@ -82,11 +82,11 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 sm:space-y-4">
               {[
-                { href: "#services", label: "خدماتنا" },
-                { href: "#areas", label: "مناطق الخدمة" },
-                { href: "#why-us", label: "لماذا نحن" },
-                { href: "#faq", label: "الأسئلة الشائعة" },
-                { href: "#contact", label: "تواصل معنا" },
+                { href: "/#services", label: "خدماتنا" },
+                { href: "/#areas", label: "مناطق الخدمة" },
+                { href: "/#why-us", label: "لماذا نحن" },
+                { href: "/#faq", label: "الأسئلة الشائعة" },
+                { href: "/#contact", label: "تواصل معنا" },
               ].map((link) => (
                 <li key={link.href}>
                   <a

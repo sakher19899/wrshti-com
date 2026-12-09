@@ -154,7 +154,7 @@ export function ContactSection() {
       href: "https://maps.app.goo.gl/qngm5GyeHxGwkpZe6",
       color: "from-rose-500 to-pink-500",
     },
-    { icon: Clock, title: "ساعات العمل", value: "9 صباحاً - 9 مساءً", href: "#", color: "from-amber-500 to-orange-500" },
+    { icon: Clock, title: "ساعات العمل", value: "9 صباحاً - 9 مساءً", href: "#contact", color: "from-amber-500 to-orange-500" },
   ]
 
   const steps = [
