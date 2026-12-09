@@ -45,11 +45,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `ورشة متنقلة ${area.name} | ورشتي - صيانة سيارات متنقلة الرياض`,
+    title: `ورشة متنقلة ${area.name} | مركز الهندسة الفاخرة لصيانة السيارات`,
     description: `${area.fullDescription} اتصل الآن 0505557816`,
     keywords: [area.keywords, "ورشة متنقلة", "صيانة سيارات", area.name, "الرياض"],
     openGraph: {
-      title: `ورشة متنقلة ${area.name} | ورشتي`,
+      title: `ورشة متنقلة ${area.name} | مركز الهندسة الفاخرة`,
       description: area.description,
       url: `https://wrshti.com/مناطق/${decodedSlug}`,
     },
@@ -77,38 +77,38 @@ export default async function AreaPage({ params }: Props) {
       <main className="pt-32">
         {/* Hero Section */}
         <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a]">
-            <div className="absolute top-0 right-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#00b4d8]/20 rounded-full blur-[80px] sm:blur-[100px] md:blur-[120px]" />
-            <div className="absolute bottom-0 left-0 w-[250px] sm:w-[300px] md:w-[400px] h-[250px] sm:h-[300px] md:h-[400px] bg-emerald-500/20 rounded-full blur-[60px] sm:blur-[80px] md:blur-[100px]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#111413] via-[#1d2421] to-[#111413]">
+            <div className="absolute top-0 right-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#17a673]/20 rounded-full blur-[80px] sm:blur-[100px] md:blur-[120px]" />
+            <div className="absolute bottom-0 left-0 w-[250px] sm:w-[300px] md:w-[400px] h-[250px] sm:h-[300px] md:h-[400px] bg-amber-500/20 rounded-full blur-[60px] sm:blur-[80px] md:blur-[100px]" />
           </div>
 
           <div className="container mx-auto px-4 sm:px-6 relative">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-xs sm:text-sm text-white/60 mb-6 sm:mb-8">
-              <Link href="/" className="hover:text-[#00b4d8] transition-colors">
+              <Link href="/" className="hover:text-[#17a673] transition-colors">
                 الرئيسية
               </Link>
               <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
-              <Link href="/#areas" className="hover:text-[#00b4d8] transition-colors">
+              <Link href="/#areas" className="hover:text-[#17a673] transition-colors">
                 مناطق الخدمة
               </Link>
               <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span className="text-[#00b4d8]">{area.name}</span>
+              <span className="text-[#17a673]">{area.name}</span>
             </nav>
 
             <div className="max-w-4xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2 bg-[#00b4d8]/20 text-[#00b4d8] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
+              <div className="inline-flex items-center gap-2 bg-[#17a673]/20 text-[#17a673] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4" />
                 {isNorthArea ? "شمال الرياض" : "غرب الرياض"}
-                {area.isMain && (
-                  <span className="bg-emerald-500 text-white text-[10px] sm:text-xs px-2 py-0.5 rounded-full mr-2">
+                {"isMain" in area && Boolean(area.isMain) && (
+                  <span className="bg-amber-500 text-white text-[10px] sm:text-xs px-2 py-0.5 rounded-full mr-2">
                     موقعنا الرئيسي
                   </span>
                 )}
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-white mb-4 sm:mb-6 leading-tight">
                 ورشة متنقلة في
-                <span className="block text-[#00b4d8] mt-2">{area.name}</span>
+                <span className="block text-[#17a673] mt-2">{area.name}</span>
               </h1>
               <p className="text-sm sm:text-base md:text-lg text-white/80 leading-relaxed mb-6 sm:mb-8 max-w-3xl mx-auto px-2">
                 {area.fullDescription}
@@ -117,7 +117,7 @@ export default async function AreaPage({ params }: Props) {
                 <a href="tel:0505557816">
                   <Button
                     size="lg"
-                    className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white font-bold rounded-xl shadow-lg shadow-[#00b4d8]/30 text-sm sm:text-base"
+                    className="bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white font-bold rounded-xl shadow-lg shadow-[#17a673]/30 text-sm sm:text-base"
                   >
                     <Phone className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
                     اتصل الآن
@@ -141,20 +141,20 @@ export default async function AreaPage({ params }: Props) {
         {/* Services in Area */}
         <section className="py-12 sm:py-16 md:py-20 bg-white">
           <div className="container mx-auto px-4 sm:px-6">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[#0f172a] mb-8 sm:mb-10 md:mb-12">
-              خدماتنا المتوفرة في <span className="text-[#0077b6]">{area.name}</span>
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[#111413] mb-8 sm:mb-10 md:mb-12">
+              خدماتنا المتوفرة في <span className="text-[#0b6e4a]">{area.name}</span>
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 max-w-4xl mx-auto">
               {area.services.map((service, index) => (
                 <div
                   key={index}
-                  className="bg-slate-50 border border-slate-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 hover:shadow-lg hover:border-[#00b4d8] transition-all duration-300"
+                  className="bg-slate-50 border border-slate-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 hover:shadow-lg hover:border-[#17a673] transition-all duration-300"
                 >
                   <div className="flex items-center gap-3 sm:gap-4">
-                    <div className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] p-2 sm:p-3 rounded-lg sm:rounded-xl flex-shrink-0">
+                    <div className="bg-gradient-to-l from-[#17a673] to-[#0b6e4a] p-2 sm:p-3 rounded-lg sm:rounded-xl flex-shrink-0">
                       <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-white" />
                     </div>
-                    <span className="font-bold text-sm sm:text-base md:text-lg text-[#0f172a]">{service}</span>
+                    <span className="font-bold text-sm sm:text-base md:text-lg text-[#111413]">{service}</span>
                   </div>
                 </div>
               ))}
@@ -164,7 +164,7 @@ export default async function AreaPage({ params }: Props) {
 
         {/* CTA Section */}
         <section className="py-12 sm:py-16 md:py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-l from-[#00b4d8] to-[#0077b6]" />
+          <div className="absolute inset-0 bg-gradient-to-l from-[#17a673] to-[#0b6e4a]" />
           <div className="container mx-auto px-4 sm:px-6 relative text-center">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6">
               تحتاج ورشة متنقلة في {area.name}؟
@@ -176,7 +176,7 @@ export default async function AreaPage({ params }: Props) {
               <a href="tel:0505557816">
                 <Button
                   size="lg"
-                  className="bg-white text-[#0077b6] hover:bg-slate-100 font-bold rounded-xl px-4 sm:px-6 md:px-8 text-sm sm:text-base"
+                  className="bg-white text-[#0b6e4a] hover:bg-slate-100 font-bold rounded-xl px-4 sm:px-6 md:px-8 text-sm sm:text-base"
                 >
                   <Phone className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
                   0505557816
@@ -198,7 +198,7 @@ export default async function AreaPage({ params }: Props) {
         {/* Other Areas */}
         <section className="py-12 sm:py-16 md:py-20 bg-slate-50">
           <div className="container mx-auto px-4 sm:px-6">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[#0f172a] mb-8 sm:mb-10 md:mb-12">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[#111413] mb-8 sm:mb-10 md:mb-12">
               مناطق أخرى نخدمها في {isNorthArea ? "شمال" : "غرب"} الرياض
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
@@ -206,12 +206,12 @@ export default async function AreaPage({ params }: Props) {
                 <Link
                   key={index}
                   href={`/مناطق/${a.slug}`}
-                  className="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 hover:shadow-lg hover:border-[#00b4d8] transition-all duration-300 group"
+                  className="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 hover:shadow-lg hover:border-[#17a673] transition-all duration-300 group"
                 >
-                  <div className="bg-slate-100 group-hover:bg-gradient-to-l group-hover:from-[#00b4d8] group-hover:to-[#0077b6] p-2 sm:p-3 rounded-lg sm:rounded-xl w-fit mb-3 sm:mb-4 transition-all duration-300">
-                    <Building2 className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-[#0077b6] group-hover:text-white transition-colors" />
+                  <div className="bg-slate-100 group-hover:bg-gradient-to-l group-hover:from-[#17a673] group-hover:to-[#0b6e4a] p-2 sm:p-3 rounded-lg sm:rounded-xl w-fit mb-3 sm:mb-4 transition-all duration-300">
+                    <Building2 className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-[#0b6e4a] group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="font-bold text-sm sm:text-base md:text-lg text-[#0f172a] mb-1 sm:mb-2">{a.name}</h3>
+                  <h3 className="font-bold text-sm sm:text-base md:text-lg text-[#111413] mb-1 sm:mb-2">{a.name}</h3>
                   <p className="text-xs sm:text-sm text-slate-500">{a.keywords}</p>
                 </Link>
               ))}
@@ -220,7 +220,7 @@ export default async function AreaPage({ params }: Props) {
               <Link href="/#areas">
                 <Button
                   variant="outline"
-                  className="border-2 border-[#0077b6] text-[#0077b6] hover:bg-[#0077b6] hover:text-white font-bold rounded-xl bg-transparent text-sm sm:text-base"
+                  className="border-2 border-[#0b6e4a] text-[#0b6e4a] hover:bg-[#0b6e4a] hover:text-white font-bold rounded-xl bg-transparent text-sm sm:text-base"
                 >
                   عرض جميع المناطق
                 </Button>

@@ -17,31 +17,34 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import Image from "next/image"
 
 const carBrands = [
   "تويوتا",
   "لكزس",
-  "نيسان",
-  "هوندا",
+  "مرسيدس",
+  "بي إم دبليو",
+  "جي إم سي",
   "هيونداي",
+  "نيسان",
+  "أخرى",
+  // shown after "ماركات أكثر"
+  "بورش",
+  "أودي",
+  "هوندا",
   "كيا",
   "شيفروليه",
   "فورد",
-  "جي إم سي",
   "دودج",
   "جيب",
-  "مرسيدس",
-  "بي إم دبليو",
-  "أودي",
-  "بورش",
   "مازدا",
   "ميتسوبيشي",
   "ام جي",
   "شانجان",
   "جيلي",
   "هافال",
-  "أخرى",
 ]
+const TOP_BRANDS = 8
 
 const services = [
   "تغيير زيت",
@@ -79,6 +82,7 @@ const areas = [
 
 export function ContactSection() {
   const [step, setStep] = useState(1)
+  const [showAllBrands, setShowAllBrands] = useState(false)
   const [formData, setFormData] = useState({
     carBrand: "",
     service: "",
@@ -101,7 +105,7 @@ export function ContactSection() {
 
   const handleSubmit = () => {
     setIsSubmitting(true)
-    const message = `طلب خدمة ورشة متنقلة:
+    const message = `طلب خدمة - مركز الهندسة الفاخرة لصيانة السيارات:
 ━━━━━━━━━━━━━━━
 🚗 السيارة: ${formData.carBrand}
 🔧 الخدمة: ${formData.service}
@@ -139,7 +143,7 @@ export function ContactSection() {
     [formData.carBrand, formData.service, formData.area, formData.urgency].filter(Boolean).length * 25
 
   const contactInfo = [
-    { icon: Phone, title: "اتصل بنا", value: "0505557816", href: "tel:0505557816", color: "from-blue-500 to-cyan-500" },
+    { icon: Phone, title: "اتصل بنا", value: "0505557816", href: "tel:0505557816", color: "from-[#17a673] to-[#0b6e4a]" },
     {
       icon: MessageCircle,
       title: "واتساب",
@@ -152,9 +156,9 @@ export function ContactSection() {
       title: "موقعنا",
       value: "المركز 4 - صناعية المهيلب، أم الحمام الشرقي",
       href: "https://maps.app.goo.gl/qngm5GyeHxGwkpZe6",
-      color: "from-rose-500 to-pink-500",
+      color: "from-[#e8b220] to-[#c98a00]",
     },
-    { icon: Clock, title: "ساعات العمل", value: "9 صباحاً - 9 مساءً", href: "#contact", color: "from-amber-500 to-orange-500" },
+    { icon: Clock, title: "ساعات العمل", value: "9 صباحاً - 9 مساءً", href: "#contact", color: "from-[#1d2421] to-[#3a4540]" },
   ]
 
   const steps = [
@@ -166,18 +170,18 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="py-24 md:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#00b4d8]/10 rounded-full blur-[120px] animate-glow-pulse" />
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#0077b6]/10 rounded-full blur-[100px] animate-glow-pulse delay-500" />
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-emerald-50/30 to-slate-50">
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#17a673]/10 rounded-full blur-[120px] animate-glow-pulse" />
+        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#0b6e4a]/10 rounded-full blur-[100px] animate-glow-pulse delay-500" />
       </div>
 
       <div className="container mx-auto px-4 relative">
         <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white px-6 py-3 rounded-full text-sm font-bold mb-8 shadow-xl shadow-[#00b4d8]/30">
+          <span className="inline-flex items-center gap-2 bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white px-6 py-3 rounded-full text-sm font-bold mb-8 shadow-xl shadow-[#17a673]/30">
             <Sparkles className="h-4 w-4" />
             تواصل معنا
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-[#0f172a] mb-6">
+          <h2 className="text-4xl md:text-5xl font-black text-[#111413] mb-6">
             اطلب <span className="text-gradient-animated">ورشة متنقلة</span> الآن
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">4 خطوات سهلة فقط - اختر ولا تكتب شيء</p>
@@ -187,7 +191,7 @@ export function ContactSection() {
           <Card className="border-0 shadow-2xl bg-white rounded-[2rem] overflow-hidden">
             <div className="h-2 bg-slate-100 relative overflow-hidden">
               <div
-                className="absolute inset-y-0 right-0 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] transition-all duration-500 ease-out"
+                className="absolute inset-y-0 right-0 bg-gradient-to-l from-[#17a673] to-[#0b6e4a] transition-all duration-500 ease-out"
                 style={{ width: `${progressPercentage}%` }}
               />
             </div>
@@ -208,13 +212,13 @@ export function ContactSection() {
                           isStepComplete(s.num)
                             ? "bg-gradient-to-l from-emerald-500 to-green-500 text-white shadow-lg shadow-emerald-500/30"
                             : step === s.num
-                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white shadow-lg shadow-[#00b4d8]/30"
+                              ? "bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white shadow-lg shadow-[#17a673]/30"
                               : "bg-slate-100 text-slate-400"
                         }`}
                       >
                         {isStepComplete(s.num) ? <CheckCircle className="h-6 w-6" /> : <s.icon className="h-6 w-6" />}
                       </div>
-                      <span className={`text-xs font-bold ${step === s.num ? "text-[#0077b6]" : "text-slate-400"}`}>
+                      <span className={`text-xs font-bold ${step === s.num ? "text-[#0b6e4a]" : "text-slate-400"}`}>
                         {s.title}
                       </span>
                     </button>
@@ -234,34 +238,43 @@ export function ContactSection() {
                 {/* Step 1: Car Brand */}
                 {step === 1 && (
                   <div className="animate-in fade-in slide-in-from-left-4 duration-300">
-                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
-                      <Car className="h-6 w-6 text-[#00b4d8]" />
+                    <h3 className="text-xl font-bold text-[#111413] mb-6 flex items-center gap-3">
+                      <Car className="h-6 w-6 text-[#17a673]" />
                       اختر نوع سيارتك
                     </h3>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                      {carBrands.map((brand) => (
+                      {(showAllBrands ? carBrands : carBrands.slice(0, TOP_BRANDS)).map((brand) => (
                         <button
                           key={brand}
                           type="button"
                           onClick={() => handleSelection("carBrand", brand)}
                           className={`p-3 rounded-xl text-sm font-medium transition-all duration-300 border-2 ${
                             formData.carBrand === brand
-                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-lg shadow-[#00b4d8]/30 scale-105"
-                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 hover:scale-105 active:scale-95"
+                              ? "bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white border-transparent shadow-lg shadow-[#17a673]/30 scale-105"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#17a673] hover:bg-emerald-50 hover:scale-105 active:scale-95"
                           }`}
                         >
                           {brand}
                         </button>
                       ))}
                     </div>
+                    {!showAllBrands && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllBrands(true)}
+                        className="mt-3 w-full p-3 rounded-xl text-sm font-bold text-[#0b6e4a] border-2 border-dashed border-[#17a673]/40 hover:bg-[#17a673]/5 transition-colors"
+                      >
+                        ماركات أكثر +
+                      </button>
+                    )}
                   </div>
                 )}
 
                 {/* Step 2: Service */}
                 {step === 2 && (
                   <div className="animate-in fade-in slide-in-from-left-4 duration-300">
-                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
-                      <Wrench className="h-6 w-6 text-[#00b4d8]" />
+                    <h3 className="text-xl font-bold text-[#111413] mb-6 flex items-center gap-3">
+                      <Wrench className="h-6 w-6 text-[#17a673]" />
                       اختر الخدمة المطلوبة
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -272,8 +285,8 @@ export function ContactSection() {
                           onClick={() => handleSelection("service", service)}
                           className={`p-4 rounded-xl text-sm font-bold transition-all duration-300 border-2 ${
                             formData.service === service
-                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-lg shadow-[#00b4d8]/30 scale-105"
-                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 hover:scale-105 active:scale-95"
+                              ? "bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white border-transparent shadow-lg shadow-[#17a673]/30 scale-105"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#17a673] hover:bg-emerald-50 hover:scale-105 active:scale-95"
                           }`}
                         >
                           {service}
@@ -286,8 +299,8 @@ export function ContactSection() {
                 {/* Step 3: Area */}
                 {step === 3 && (
                   <div className="animate-in fade-in slide-in-from-left-4 duration-300">
-                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
-                      <Navigation className="h-6 w-6 text-[#00b4d8]" />
+                    <h3 className="text-xl font-bold text-[#111413] mb-6 flex items-center gap-3">
+                      <Navigation className="h-6 w-6 text-[#17a673]" />
                       اختر حيك أو منطقتك
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -298,8 +311,8 @@ export function ContactSection() {
                           onClick={() => handleSelection("area", area)}
                           className={`p-4 rounded-xl text-sm font-bold transition-all duration-300 border-2 ${
                             formData.area === area
-                              ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-lg shadow-[#00b4d8]/30 scale-105"
-                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 hover:scale-105 active:scale-95"
+                              ? "bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white border-transparent shadow-lg shadow-[#17a673]/30 scale-105"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#17a673] hover:bg-emerald-50 hover:scale-105 active:scale-95"
                           }`}
                         >
                           {area}
@@ -312,8 +325,8 @@ export function ContactSection() {
                 {/* Step 4: Urgency */}
                 {step === 4 && (
                   <div className="animate-in fade-in slide-in-from-left-4 duration-300">
-                    <h3 className="text-xl font-bold text-[#0f172a] mb-6 flex items-center gap-3">
-                      <Clock className="h-6 w-6 text-[#00b4d8]" />
+                    <h3 className="text-xl font-bold text-[#111413] mb-6 flex items-center gap-3">
+                      <Clock className="h-6 w-6 text-[#17a673]" />
                       متى تحتاج الخدمة؟
                     </h3>
                     <div className="grid grid-cols-1 gap-4">
@@ -346,8 +359,8 @@ export function ContactSection() {
                         onClick={() => setFormData({ ...formData, urgency: "حجز موعد" })}
                         className={`p-6 rounded-2xl text-lg font-bold transition-all duration-300 border-2 flex items-center justify-center gap-3 ${
                           formData.urgency === "حجز موعد"
-                            ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white border-transparent shadow-xl shadow-[#00b4d8]/30 scale-[1.02]"
-                            : "bg-blue-50 text-blue-600 border-blue-200 hover:border-blue-400 hover:bg-blue-100 hover:scale-[1.02] active:scale-100"
+                            ? "bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white border-transparent shadow-xl shadow-[#17a673]/30 scale-[1.02]"
+                            : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:border-emerald-400 hover:bg-emerald-100 hover:scale-[1.02] active:scale-100"
                         }`}
                       >
                         <span className="text-2xl">🗓️</span>
@@ -396,7 +409,7 @@ export function ContactSection() {
                               ? "bg-red-100 text-red-600"
                               : formData.urgency === "خلال اليوم"
                                 ? "bg-amber-100 text-amber-600"
-                                : "bg-blue-100 text-blue-600"
+                                : "bg-emerald-100 text-emerald-700"
                           }`}
                         >
                           {formData.urgency}
@@ -413,7 +426,7 @@ export function ContactSection() {
                       type="button"
                       variant="outline"
                       onClick={prevStep}
-                      className="flex-1 h-14 rounded-xl text-base font-bold border-2 border-slate-200 hover:border-[#00b4d8] hover:bg-blue-50 bg-transparent"
+                      className="flex-1 h-14 rounded-xl text-base font-bold border-2 border-slate-200 hover:border-[#17a673] hover:bg-emerald-50 bg-transparent"
                     >
                       <ChevronRight className="h-5 w-5 ml-2" />
                       السابق
@@ -424,7 +437,7 @@ export function ContactSection() {
                     <Button
                       type="button"
                       onClick={nextStep}
-                      className="flex-1 h-14 rounded-xl text-base font-bold bg-gradient-to-l from-[#00b4d8] to-[#0077b6] hover:opacity-90 text-white shadow-lg shadow-[#00b4d8]/30"
+                      className="flex-1 h-14 rounded-xl text-base font-bold bg-gradient-to-l from-[#17a673] to-[#0b6e4a] hover:opacity-90 text-white shadow-lg shadow-[#17a673]/30"
                     >
                       التالي
                       <ChevronLeft className="h-5 w-5 mr-2" />
@@ -459,20 +472,20 @@ export function ContactSection() {
           {/* Contact Info Cards */}
           <div className="space-y-6">
             <div className="relative rounded-[2rem] overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0f172a] to-[#1e293b]">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#111413] to-[#1d2421]">
                 <div className="absolute inset-0 opacity-30 animate-glow-pulse">
-                  <div className="absolute top-0 right-0 w-full h-full bg-[#00b4d8] rounded-full blur-[100px]" />
+                  <div className="absolute top-0 right-0 w-full h-full bg-[#17a673] rounded-full blur-[100px]" />
                 </div>
                 <div
                   className="absolute inset-0 opacity-10"
                   style={{
-                    backgroundImage: `radial-gradient(circle, #00b4d8 1px, transparent 1px)`,
+                    backgroundImage: `radial-gradient(circle, #17a673 1px, transparent 1px)`,
                     backgroundSize: "30px 30px",
                   }}
                 />
               </div>
               <div className="relative p-6 sm:p-10 md:p-12 text-center">
-                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] rounded-2xl mb-6 shadow-xl shadow-[#00b4d8]/40 animate-bounce-soft">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-l from-[#17a673] to-[#0b6e4a] rounded-2xl mb-6 shadow-xl shadow-[#17a673]/40 animate-bounce-soft">
                   <Phone className="h-10 w-10 text-white" />
                 </div>
                 <p className="text-lg text-slate-400 mb-4">للتواصل المباشر</p>
@@ -493,7 +506,7 @@ export function ContactSection() {
             <div className="grid sm:grid-cols-2 gap-4">
               {contactInfo.map((info, index) => (
                 <a key={index} href={info.href} target={info.href.startsWith("http") ? "_blank" : undefined}>
-                  <Card className="group hover:shadow-xl transition-all duration-300 border-2 border-slate-100 hover:border-[#00b4d8]/30 h-full rounded-2xl bg-white overflow-hidden card-hover">
+                  <Card className="group hover:shadow-xl transition-all duration-300 border-2 border-slate-100 hover:border-[#17a673]/30 h-full rounded-2xl bg-white overflow-hidden card-hover">
                     <CardContent className="p-5 flex items-center gap-4">
                       <div
                         className={`bg-gradient-to-l ${info.color} p-4 rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300`}
@@ -502,12 +515,68 @@ export function ContactSection() {
                       </div>
                       <div>
                         <p className="text-sm text-slate-500">{info.title}</p>
-                        <p className="font-bold text-[#0f172a]">{info.value}</p>
+                        <p className="font-bold text-[#111413]">{info.value}</p>
                       </div>
                     </CardContent>
                   </Card>
                 </a>
               ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Visit us: real photo + map */}
+        <div id="location" className="mt-16 md:mt-20">
+          <div className="text-center mb-8 md:mb-10">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#111413] mb-3">
+              زورونا في <span className="text-gradient-animated">مركز الهندسة الفاخرة</span>
+            </h3>
+            <p className="text-slate-600 text-sm sm:text-base md:text-lg">
+              المركز رقم 4 - صناعية المهيلب، حي أم الحمام الشرقي - الرياض · يومياً من 9 صباحاً حتى 9 مساءً
+            </p>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-6 [&>*]:min-w-0">
+            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
+              <Image
+                src="/images/luxury-engineering-center-service-bays.webp"
+                alt="رافعات وصالة صيانة مركز الهندسة الفاخرة لصيانة السيارات في صناعية المهيلب"
+                width={900}
+                height={675}
+                className="w-full h-full object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+            <div className="flex flex-col rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-white">
+              <iframe
+                title="موقع مركز الهندسة الفاخرة لصيانة السيارات على الخريطة"
+                src="https://maps.google.com/maps?q=24.6995296,46.654646&z=16&hl=ar&output=embed"
+                className="w-full flex-1 min-h-[280px] sm:min-h-[340px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1"
+                >
+                  <Button className="w-full bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white font-bold rounded-xl py-6 text-base hover:opacity-90">
+                    <Navigation className="h-5 w-5 ml-2" />
+                    الاتجاهات في خرائط جوجل
+                  </Button>
+                </a>
+                <a href="tel:0505557816" className="flex-1">
+                  <Button
+                    variant="outline"
+                    className="w-full border-2 border-[#0b6e4a] text-[#0b6e4a] font-bold rounded-xl py-6 text-base hover:bg-[#0b6e4a]/5"
+                  >
+                    <Phone className="h-5 w-5 ml-2" />
+                    اتصل قبل الحضور
+                  </Button>
+                </a>
+              </div>
             </div>
           </div>
         </div>

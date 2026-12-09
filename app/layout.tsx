@@ -14,12 +14,17 @@ const cairo = Cairo({
 })
 
 export const metadata: Metadata = {
-  title: "ورشتي | ورشة متنقلة في الرياض - صيانة سيارات متنقلة 0505557816",
+  metadataBase: new URL("https://wrshti.com"),
+  title: "مركز الهندسة الفاخرة لصيانة السيارات | ورشة متنقلة في الرياض 0505557816",
   description:
-    "ورشتي - أفضل ورشة متنقلة في الرياض. كهربائي سيارات متنقل وميكانيكي محترف يصل إليك. فحص كمبيوتر السيارة، تغيير فحمات، مقصات، توضيب قير ومكينة. خدمة صيانة السيارات في المنزل شمال وغرب الرياض. اتصل 0505557816",
+    "مركز الهندسة الفاخرة لصيانة السيارات - أم الحمام الشرقي، الرياض. ورشة متنقلة كهربائي سيارات متنقل وميكانيكي محترف يصل إليك. فحص كمبيوتر السيارة، تغيير فحمات، مقصات، توضيب قير ومكينة. خدمة صيانة السيارات في المنزل شمال وغرب الرياض. اتصل 0505557816",
   keywords: [
+    "مركز الهندسة الفاخرة",
+    "الهندسة الفاخرة لصيانة السيارات",
     "ورشتي",
     "wrshti",
+    "ورشة صناعية المهيلب",
+    "صيانة سيارات أم الحمام",
     "ورشة متنقلة في الرياض",
     "ورشة متنقلة الرياض",
     "ورشة سيارات متنقلة",
@@ -31,9 +36,9 @@ export const metadata: Metadata = {
     "ميكانيكي متنقل",
     "اقرب ورشة سيارات من موقعي",
   ],
-  authors: [{ name: "ورشتي - ورشة متنقلة الرياض" }],
-  creator: "ورشتي",
-  publisher: "ورشتي",
+  authors: [{ name: "مركز الهندسة الفاخرة لصيانة السيارات" }],
+  creator: "مركز الهندسة الفاخرة لصيانة السيارات",
+  publisher: "مركز الهندسة الفاخرة لصيانة السيارات",
   robots: {
     index: true,
     follow: true,
@@ -42,14 +47,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SA",
     url: "https://wrshti.com",
-    siteName: "ورشتي - ورشة متنقلة في الرياض",
-    title: "ورشتي | ورشة متنقلة في الرياض - صيانة سيارات متنقلة 0505557816",
-    description: "ورشتي - أفضل ورشة سيارات متنقلة في الرياض. كهربائي وميكانيكي سيارات متنقل، فحص كمبيوتر، صيانة دورية",
+    siteName: "مركز الهندسة الفاخرة لصيانة السيارات",
+    title: "مركز الهندسة الفاخرة لصيانة السيارات | ورشة متنقلة في الرياض",
+    description: "فحص كمبيوتر، ميكانيكا وكهرباء السيارات - المركز رقم 4، صناعية المهيلب، أم الحمام الشرقي. اتصل 0505557816",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "مركز الهندسة الفاخرة لصيانة السيارات - المركز رقم 4" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ورشتي | ورشة متنقلة في الرياض",
-    description: "ورشتي - أفضل خدمة ورشة سيارات متنقلة في الرياض - اتصل 0505557816",
+    title: "مركز الهندسة الفاخرة لصيانة السيارات",
+    description: "فحص كمبيوتر، ميكانيكا وكهرباء السيارات في الرياض - اتصل 0505557816",
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: "https://wrshti.com",
@@ -64,7 +71,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1e3a5f",
+  themeColor: "#111413",
 }
 
 export default function RootLayout({
@@ -93,12 +100,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              name: "ورشتي - ورشة متنقلة في الرياض",
-              alternateName: ["الهندسة الفاخرة", "Luxury Engineering"],
+              "@type": "AutoRepair",
+              name: "مركز الهندسة الفاخرة لصيانة السيارات",
+              alternateName: ["الهندسة الفاخرة", "Luxury Engineering", "ورشتي"],
+              image: "https://wrshti.com/og-image.jpg",
+              geo: { "@type": "GeoCoordinates", latitude: 24.6995296, longitude: 46.654646 },
               hasMap: "https://maps.app.goo.gl/qngm5GyeHxGwkpZe6",
               description:
-                "ورشتي - أفضل ورشة سيارات متنقلة في الرياض. كهربائي وميكانيكي سيارات متنقل، فحص كمبيوتر، صيانة دورية",
+                "مركز الهندسة الفاخرة لصيانة السيارات في أم الحمام الشرقي بالرياض: فحص كمبيوتر، ميكانيكا وكهرباء السيارات، مع خدمة ورشة متنقلة.",
               telephone: "+966505557816",
               url: "https://wrshti.com",
               address: {
@@ -141,13 +150,13 @@ export default function RootLayout({
               serviceType: "صيانة سيارات متنقلة",
               provider: {
                 "@type": "LocalBusiness",
-                name: "ورشتي - ورشة متنقلة في الرياض",
+                name: "مركز الهندسة الفاخرة لصيانة السيارات",
                 telephone: "+966505557816",
               },
               areaServed: "الرياض",
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
-                name: "خدمات ورشتي المتنقلة",
+                name: "خدمات مركز الهندسة الفاخرة",
                 itemListElement: [
                   { "@type": "Offer", itemOffered: { "@type": "Service", name: "كهربائي سيارات متنقل" } },
                   { "@type": "Offer", itemOffered: { "@type": "Service", name: "ميكانيكي سيارات متنقل" } },
@@ -170,7 +179,7 @@ export default function RootLayout({
                   name: "كم سعر الورشة المتنقلة في الرياض؟",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "تختلف أسعار خدمات ورشتي المتنقلة حسب نوع الخدمة المطلوبة. تبدأ رسوم الكشف من 100 ريال.",
+                    text: "تختلف أسعار خدمات مركز الهندسة الفاخرة حسب نوع الخدمة المطلوبة. تبدأ رسوم الكشف من 100 ريال.",
                   },
                 },
                 {
@@ -178,7 +187,7 @@ export default function RootLayout({
                   name: "هل يوجد كهربائي سيارات متنقل؟",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "نعم، لدى ورشتي كهربائي سيارات متنقل بالرياض محترف ومتخصص في جميع أعمال كهرباء السيارات.",
+                    text: "نعم، لدى مركز الهندسة الفاخرة كهربائي سيارات متنقل بالرياض محترف ومتخصص في جميع أعمال كهرباء السيارات.",
                   },
                 },
                 {
@@ -186,7 +195,7 @@ export default function RootLayout({
                   name: "هل تقدمون فحص كمبيوتر متنقل؟",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "نعم، توفر ورشتي خدمة فحص السيارة بالكمبيوتر في موقعك بأحدث أجهزة الفحص المتطورة.",
+                    text: "نعم، يوفر مركز الهندسة الفاخرة خدمة فحص السيارة بالكمبيوتر في موقعك بأحدث أجهزة الفحص المتطورة.",
                   },
                 },
               ],

@@ -3,7 +3,7 @@
 import type React from "react"
 
 import { useState, useEffect, useCallback } from "react"
-import { Phone, Menu, X, Wrench, MessageCircle, Clock, Star, ChevronUp } from "lucide-react"
+import { Phone, Menu, X, Wrench, MessageCircle, Clock, MapPin, ChevronUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
@@ -95,17 +95,19 @@ export function Header() {
   return (
     <>
       {/* Top bar */}
-      <div className="hidden md:block relative bg-[#0a0f1c] border-b border-white/10">
+      <div className="hidden md:block relative bg-[#0a0d0c] border-b border-white/10">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-10 text-xs">
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2 text-slate-300">
-                <Clock className="h-3.5 w-3.5 text-[#00b4d8]" />
+                <Clock className="h-3.5 w-3.5 text-[#17a673]" />
                 <span>يومياً من 9 صباحاً حتى 9 مساءً</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
-                <Star className="h-3.5 w-3.5 text-yellow-400 fill-yellow-400" />
-                <span>تقييم 4.9 من +500 عميل</span>
+                <MapPin className="h-3.5 w-3.5 text-[#e8b220]" />
+                <a href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  المركز رقم 4 - صناعية المهيلب، أم الحمام الشرقي
+                </a>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -121,7 +123,7 @@ export function Header() {
               <div className="w-px h-4 bg-white/20" />
               <a
                 href="tel:0505557816"
-                className="flex items-center gap-2 text-slate-300 hover:text-[#00b4d8] transition-colors"
+                className="flex items-center gap-2 text-slate-300 hover:text-[#17a673] transition-colors"
               >
                 <Phone className="h-3.5 w-3.5" />
                 <span>0505557816</span>
@@ -135,21 +137,21 @@ export function Header() {
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#0f172a]/95 backdrop-blur-xl border-b border-white/10 shadow-xl"
-            : "bg-[#0f172a]/80 backdrop-blur-md"
+            ? "bg-[#111413]/95 backdrop-blur-xl border-b border-white/10 shadow-xl"
+            : "bg-[#111413]/80 backdrop-blur-md"
         }`}
       >
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16 md:h-18">
             <a href="/" onClick={(e) => scrollToSection(e, "/#hero")} className="flex items-center gap-3 group">
-              <div className="relative bg-gradient-to-br from-[#00b4d8] to-[#0077b6] p-2.5 rounded-xl shadow-lg transform group-hover:scale-105 transition-transform duration-300">
+              <div className="relative bg-gradient-to-br from-[#17a673] to-[#0b6e4a] p-2.5 rounded-xl shadow-lg transform group-hover:scale-105 transition-transform duration-300">
                 <Wrench className="h-5 w-5 text-white" />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-lg md:text-xl text-white group-hover:text-[#00b4d8] transition-colors">
-                  ورشتي
+                <span className="font-extrabold text-base sm:text-lg md:text-xl leading-tight text-white group-hover:text-[#17a673] transition-colors">
+                  الهندسة الفاخرة
                 </span>
-                <span className="text-[10px] text-[#00b4d8] font-medium tracking-wider">wrshti.com</span>
+                <span className="text-[10px] sm:text-[11px] text-[#e8b220] font-semibold leading-tight">مركز صيانة السيارات</span>
               </div>
             </a>
 
@@ -167,7 +169,7 @@ export function Header() {
                 >
                   {link.label}
                   {activeSection === link.href.replace("/#", "") && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#00b4d8] rounded-full" />
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#17a673] rounded-full" />
                   )}
                 </a>
               ))}
@@ -184,7 +186,7 @@ export function Header() {
                 </Button>
               </a>
               <a href="tel:0505557816">
-                <Button className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] hover:from-[#00c4e8] hover:to-[#0087c6] text-white font-bold rounded-xl shadow-lg transition-all duration-200 hover:scale-105">
+                <Button className="bg-gradient-to-l from-[#17a673] to-[#0b6e4a] hover:from-[#22c08a] hover:to-[#0e7d55] text-white font-bold rounded-xl shadow-lg transition-all duration-200 hover:scale-105">
                   <Phone className="h-4 w-4 ml-2" />
                   0505557816
                 </Button>
@@ -192,7 +194,7 @@ export function Header() {
             </div>
 
             <button
-              className="lg:hidden p-2.5 text-white hover:text-[#00b4d8] transition-colors rounded-xl hover:bg-white/5"
+              className="lg:hidden p-2.5 text-white hover:text-[#17a673] transition-colors rounded-xl hover:bg-white/5"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="القائمة"
             >
@@ -221,7 +223,7 @@ export function Header() {
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      activeSection === link.href.replace("/#", "") ? "bg-[#00b4d8]" : "bg-slate-500"
+                      activeSection === link.href.replace("/#", "") ? "bg-[#17a673]" : "bg-slate-500"
                     }`}
                   />
                   {link.label}
@@ -238,7 +240,7 @@ export function Header() {
                   </Button>
                 </a>
                 <a href="tel:0505557816" className="flex-1">
-                  <Button className="w-full bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white font-bold rounded-xl">
+                  <Button className="w-full bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white font-bold rounded-xl">
                     <Phone className="h-4 w-4 ml-2" />
                     اتصل الآن
                   </Button>
@@ -251,7 +253,7 @@ export function Header() {
 
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-24 left-6 z-40 p-3 rounded-full bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white shadow-lg shadow-[#00b4d8]/30 transition-all duration-300 hover:scale-110 ${
+        className={`fixed bottom-24 left-6 z-40 p-3 rounded-full bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white shadow-lg shadow-[#17a673]/30 transition-all duration-300 hover:scale-110 ${
           showScrollTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
         }`}
         aria-label="العودة للأعلى"

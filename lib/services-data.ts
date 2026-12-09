@@ -29,7 +29,7 @@ export const services = [
       "صيانة دورية كاملة",
       "قطع غيار أصلية",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-282-29.jpg",
+    image: "/images/car-maintenance-2.jpg",
     keywords: ["ميكانيكي متنقل", "ميكانيكي سيارات", "صيانة ميكانيكية", "إصلاح محرك"],
   },
   {
@@ -47,7 +47,7 @@ export const services = [
       "برمجة السيارة",
       "إصلاح أنظمة الإضاءة",
     ],
-    image: "/images/4e5331f6df4bf97b702554fc9665cfe7-1536x1024.jpg",
+    image: "/images/mechanic-at-work.jpg",
     keywords: [
       "كهربائي سيارات متنقل",
       "كهربائي سيارات بالرياض",
@@ -71,7 +71,7 @@ export const services = [
       "تعامل راقي واحترافي",
     ],
     image:
-      "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-d8-b5-d9-8a-d9-86-d9-8a-d9-87.jpg",
+      "/images/chinese-car-maintenance.jpg",
     keywords: ["كهربائي سيارات فلبيني", "كهربائي فلبيني", "كهرباء سيارات"],
   },
   {
@@ -89,7 +89,7 @@ export const services = [
       "تقرير مفصل بالحالة",
       "حلول فورية للأعطال",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-284-29.jpg",
+    image: "/images/car-maintenance-4.jpg",
     keywords: ["فحص كمبيوتر السيارة", "فحص السيارة بالكمبيوتر", "تشخيص أعطال السيارة", "كمبيوتر السيارة"],
   },
   {
@@ -107,7 +107,7 @@ export const services = [
       "أسعار منافسة",
       "ضمان على الأعمال",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa.jpg",
+    image: "/images/car-maintenance.jpg",
     keywords: ["صيانة سيارات في المنزل", "صيانة سيارات متنقلة", "خدمة صيانة السيارات في المنزل"],
   },
   {
@@ -125,7 +125,7 @@ export const services = [
       "أسعار مناسبة",
       "خدمة سريعة",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-af-d9-88-d8-ac-20-d8-ad-d8-af-d9-8a-d8-ab-20-281-29.jpg",
+    image: "/images/dodge-maintenance.jpg",
     keywords: ["تغيير مقصات", "مقصات السيارة", "نظام التعليق"],
   },
   {
@@ -143,7 +143,7 @@ export const services = [
       "ضمان على القطع",
       "أسعار منافسة",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-283-29.jpg",
+    image: "/images/car-maintenance-3.jpg",
     keywords: ["تغيير فحمات", "فحمات الفرامل", "فرامل السيارة"],
   },
   {
@@ -161,7 +161,7 @@ export const services = [
       "تحسين راحة القيادة",
       "أسعار مناسبة",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-286-29.jpg",
+    image: "/images/car-maintenance-6.jpg",
     keywords: ["تصليح مساعدات", "مساعدات السيارة", "نظام التعليق"],
   },
   {
@@ -179,7 +179,7 @@ export const services = [
       "ضمان على التوضيب",
       "اختبار شامل",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-281-29.jpg",
+    image: "/images/car-maintenance-1.jpg",
     keywords: ["توضيب مكينة", "توضيب محرك", "إصلاح المحرك"],
   },
   {
@@ -197,7 +197,7 @@ export const services = [
       "فنيين متخصصين",
       "اختبار شامل",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-282-29.jpg",
+    image: "/images/car-maintenance-2.jpg",
     keywords: ["توضيب قير", "توضيب ناقل الحركة", "قير أوتوماتيك", "قير عادي"],
   },
   {
@@ -215,7 +215,7 @@ export const services = [
       "تقنيات حديثة",
       "ضمان على العمل",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa-20-284-29.jpg",
+    image: "/images/car-maintenance-4.jpg",
     keywords: ["سمكرة ودهان", "دهان سيارات", "إصلاح هيكل السيارة"],
   },
   {
@@ -233,7 +233,7 @@ export const services = [
       "ضمان على الدهان",
       "نتائج مثالية",
     ],
-    image: "/images/d8-b5-d9-8a-d8-a7-d9-86-d8-a9-20-d8-b3-d9-8a-d8-a7-d8-b1-d8-a7-d8-aa.jpg",
+    image: "/images/car-maintenance.jpg",
     keywords: ["بويه فرن", "دهان فرن", "دهان سيارات"],
   },
 ]

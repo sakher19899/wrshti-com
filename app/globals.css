@@ -4,27 +4,27 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.98 0.01 260);
-  --foreground: oklch(0.15 0.02 260);
+  --background: oklch(0.98 0.01 160);
+  --foreground: oklch(0.15 0.01 160);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 260);
+  --card-foreground: oklch(0.15 0.01 160);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 260);
-  --primary: oklch(0.18 0.02 260);
-  --primary-foreground: oklch(0.98 0.01 260);
-  --secondary: oklch(0.6 0.2 200);
-  --secondary-foreground: oklch(0.98 0.01 260);
-  --muted: oklch(0.96 0.01 260);
-  --muted-foreground: oklch(0.45 0.02 260);
-  --accent: oklch(0.55 0.25 180);
-  --accent-foreground: oklch(0.98 0.01 260);
+  --popover-foreground: oklch(0.15 0.01 160);
+  --primary: oklch(0.18 0.01 160);
+  --primary-foreground: oklch(0.98 0.01 160);
+  --secondary: oklch(0.62 0.14 160);
+  --secondary-foreground: oklch(0.98 0.01 160);
+  --muted: oklch(0.96 0.01 160);
+  --muted-foreground: oklch(0.45 0.01 160);
+  --accent: oklch(0.52 0.12 160);
+  --accent-foreground: oklch(0.98 0.01 160);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.01 260);
-  --input: oklch(0.92 0.01 260);
-  --ring: oklch(0.6 0.2 200);
-  --chart-1: oklch(0.6 0.2 200);
-  --chart-2: oklch(0.55 0.25 180);
+  --border: oklch(0.92 0.01 160);
+  --input: oklch(0.92 0.01 160);
+  --ring: oklch(0.62 0.14 160);
+  --chart-1: oklch(0.62 0.14 160);
+  --chart-2: oklch(0.52 0.12 160);
   --chart-3: oklch(0.5 0.15 280);
   --chart-4: oklch(0.65 0.2 150);
   --chart-5: oklch(0.7 0.15 40);
@@ -40,27 +40,27 @@
 }
 
 .dark {
-  --background: oklch(0.12 0.02 260);
-  --foreground: oklch(0.95 0.01 260);
-  --card: oklch(0.16 0.02 260);
-  --card-foreground: oklch(0.95 0.01 260);
-  --popover: oklch(0.16 0.02 260);
-  --popover-foreground: oklch(0.95 0.01 260);
-  --primary: oklch(0.6 0.2 200);
-  --primary-foreground: oklch(0.12 0.02 260);
-  --secondary: oklch(0.55 0.25 180);
-  --secondary-foreground: oklch(0.12 0.02 260);
-  --muted: oklch(0.2 0.02 260);
-  --muted-foreground: oklch(0.65 0.02 260);
-  --accent: oklch(0.55 0.25 180);
-  --accent-foreground: oklch(0.12 0.02 260);
+  --background: oklch(0.12 0.01 160);
+  --foreground: oklch(0.95 0.01 160);
+  --card: oklch(0.16 0.01 160);
+  --card-foreground: oklch(0.95 0.01 160);
+  --popover: oklch(0.16 0.01 160);
+  --popover-foreground: oklch(0.95 0.01 160);
+  --primary: oklch(0.62 0.14 160);
+  --primary-foreground: oklch(0.12 0.01 160);
+  --secondary: oklch(0.52 0.12 160);
+  --secondary-foreground: oklch(0.12 0.01 160);
+  --muted: oklch(0.2 0.01 160);
+  --muted-foreground: oklch(0.65 0.01 160);
+  --accent: oklch(0.52 0.12 160);
+  --accent-foreground: oklch(0.12 0.01 160);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.25 0.02 260);
-  --input: oklch(0.25 0.02 260);
-  --ring: oklch(0.6 0.2 200);
-  --chart-1: oklch(0.6 0.2 200);
-  --chart-2: oklch(0.55 0.25 180);
+  --border: oklch(0.25 0.01 160);
+  --input: oklch(0.25 0.01 160);
+  --ring: oklch(0.62 0.14 160);
+  --chart-1: oklch(0.62 0.14 160);
+  --chart-2: oklch(0.52 0.12 160);
   --chart-3: oklch(0.5 0.15 280);
   --chart-4: oklch(0.65 0.2 150);
   --chart-5: oklch(0.7 0.15 40);
@@ -133,14 +133,14 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #00b4d8;
+  outline: 2px solid #17a673;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.2);
+  box-shadow: 0 0 0 4px rgba(23, 166, 115, 0.2);
 }
 
 ::selection {
-  background-color: rgba(0, 180, 216, 0.3);
-  color: #0f172a;
+  background-color: rgba(23, 166, 115, 0.3);
+  color: #111413;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -156,7 +156,7 @@ textarea:focus-visible {
 @media (hover: none) {
   button,
   a {
-    -webkit-tap-highlight-color: rgba(0, 180, 216, 0.2);
+    -webkit-tap-highlight-color: rgba(23, 166, 115, 0.2);
   }
 }
 
@@ -203,10 +203,10 @@ textarea:focus-visible {
 @keyframes pulse-glow {
   0%,
   100% {
-    box-shadow: 0 0 15px rgba(0, 180, 216, 0.4), 0 0 30px rgba(0, 180, 216, 0.2);
+    box-shadow: 0 0 15px rgba(23, 166, 115, 0.4), 0 0 30px rgba(23, 166, 115, 0.2);
   }
   50% {
-    box-shadow: 0 0 30px rgba(0, 180, 216, 0.6), 0 0 60px rgba(0, 180, 216, 0.4), 0 0 90px rgba(0, 180, 216, 0.2);
+    box-shadow: 0 0 30px rgba(23, 166, 115, 0.6), 0 0 60px rgba(23, 166, 115, 0.4), 0 0 90px rgba(23, 166, 115, 0.2);
   }
 }
 
@@ -290,10 +290,10 @@ textarea:focus-visible {
 @keyframes border-flow {
   0%,
   100% {
-    border-color: rgba(0, 180, 216, 0.3);
+    border-color: rgba(23, 166, 115, 0.3);
   }
   50% {
-    border-color: rgba(0, 180, 216, 0.8);
+    border-color: rgba(23, 166, 115, 0.8);
   }
 }
 
@@ -396,26 +396,26 @@ textarea:focus-visible {
 }
 
 .glass-effect-dark {
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(17, 20, 19, 0.8);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .gradient-hero {
-  background: linear-gradient(135deg, #0a0f1a 0%, #0f172a 25%, #1e293b 50%, #0f172a 75%, #0a0f1a 100%);
+  background: linear-gradient(135deg, #0a0d0c 0%, #111413 25%, #1d2421 50%, #111413 75%, #0a0d0c 100%);
 }
 
 .gradient-accent {
-  background: linear-gradient(135deg, #00b4d8 0%, #0077b6 50%, #023e8a 100%);
+  background: linear-gradient(135deg, #17a673 0%, #0b6e4a 50%, #08402c 100%);
 }
 
 .gradient-mesh {
-  background: radial-gradient(at 20% 20%, rgba(0, 180, 216, 0.2) 0px, transparent 50%),
-    radial-gradient(at 80% 10%, rgba(0, 119, 182, 0.15) 0px, transparent 50%),
-    radial-gradient(at 0% 60%, rgba(2, 62, 138, 0.15) 0px, transparent 50%),
-    radial-gradient(at 90% 60%, rgba(0, 180, 216, 0.1) 0px, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(0, 119, 182, 0.2) 0px, transparent 50%);
+  background: radial-gradient(at 20% 20%, rgba(23, 166, 115, 0.2) 0px, transparent 50%),
+    radial-gradient(at 80% 10%, rgba(11, 110, 74, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 60%, rgba(8, 64, 44, 0.15) 0px, transparent 50%),
+    radial-gradient(at 90% 60%, rgba(23, 166, 115, 0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(11, 110, 74, 0.2) 0px, transparent 50%);
 }
 
 .card-hover {
@@ -437,7 +437,7 @@ textarea:focus-visible {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #00b4d8 0%, #0077b6 50%, #00b4d8 100%);
+  background: linear-gradient(135deg, #17a673 0%, #0b6e4a 50%, #17a673 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -445,7 +445,7 @@ textarea:focus-visible {
 }
 
 .text-gradient-animated {
-  background: linear-gradient(90deg, #00b4d8, #0077b6, #00b4d8, #0077b6);
+  background: linear-gradient(90deg, #17a673, #0b6e4a, #17a673, #0b6e4a);
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -482,7 +482,7 @@ textarea:focus-visible {
   content: "";
   position: absolute;
   inset: -2px;
-  background: linear-gradient(45deg, #00b4d8, #0077b6, #023e8a, #0077b6, #00b4d8);
+  background: linear-gradient(45deg, #17a673, #0b6e4a, #08402c, #0b6e4a, #17a673);
   background-size: 300% 300%;
   border-radius: inherit;
   z-index: -1;
@@ -497,7 +497,7 @@ textarea:focus-visible {
 
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 180, 216, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(23, 166, 115, 0.3), transparent);
 }
 
 ::-webkit-scrollbar {
@@ -505,16 +505,16 @@ textarea:focus-visible {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #111413;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #00b4d8, #0077b6);
+  background: linear-gradient(180deg, #17a673, #0b6e4a);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #0077b6, #023e8a);
+  background: linear-gradient(180deg, #0b6e4a, #08402c);
 }
 
 .content-visibility-auto {

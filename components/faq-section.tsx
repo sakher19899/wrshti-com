@@ -56,17 +56,17 @@ export function FaqSection() {
   return (
     <section id="faq" className="py-24 md:py-32 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50/50 to-white">
-        <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#00b4d8]/8 rounded-full blur-[100px] animate-glow-pulse" />
-        <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-[#0077b6]/8 rounded-full blur-[80px] animate-glow-pulse delay-700" />
+        <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#17a673]/8 rounded-full blur-[100px] animate-glow-pulse" />
+        <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-[#0b6e4a]/8 rounded-full blur-[80px] animate-glow-pulse delay-700" />
       </div>
 
       <div className="container mx-auto px-4 relative">
         <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 bg-gradient-to-l from-[#0f172a] to-[#1e293b] text-[#00b4d8] px-6 py-3 rounded-full text-sm font-bold mb-8 shadow-lg border border-slate-700/50">
+          <span className="inline-flex items-center gap-2 bg-gradient-to-l from-[#111413] to-[#1d2421] text-[#17a673] px-6 py-3 rounded-full text-sm font-bold mb-8 shadow-lg border border-slate-700/50">
             <HelpCircle className="h-4 w-4" />
             الأسئلة الشائعة
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-[#0f172a] mb-6">
+          <h2 className="text-4xl md:text-5xl font-black text-[#111413] mb-6">
             أسئلة متكررة عن <span className="text-gradient-animated">الورشة المتنقلة</span>
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
@@ -82,7 +82,7 @@ export function FaqSection() {
               placeholder="ابحث عن سؤالك..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pr-12 pl-4 py-4 rounded-2xl border-2 border-slate-200 focus:border-[#00b4d8] focus:outline-none transition-all duration-300 text-right bg-white shadow-sm"
+              className="w-full pr-12 pl-4 py-4 rounded-2xl border-2 border-slate-200 focus:border-[#17a673] focus:outline-none transition-all duration-300 text-right bg-white shadow-sm"
             />
           </div>
         </div>
@@ -91,7 +91,7 @@ export function FaqSection() {
           {filteredFaqs.length === 0 ? (
             <div className="text-center py-10">
               <p className="text-slate-500 text-lg">لم نجد نتائج لبحثك</p>
-              <button onClick={() => setSearchQuery("")} className="mt-4 text-[#00b4d8] font-bold hover:underline">
+              <button onClick={() => setSearchQuery("")} className="mt-4 text-[#17a673] font-bold hover:underline">
                 عرض جميع الأسئلة
               </button>
             </div>
@@ -102,7 +102,7 @@ export function FaqSection() {
                 className={cn(
                   "rounded-2xl overflow-hidden transition-all duration-500 border-2",
                   openIndex === index
-                    ? "border-[#00b4d8] bg-gradient-to-l from-[#00b4d8]/5 to-[#0077b6]/5 shadow-xl shadow-[#00b4d8]/10"
+                    ? "border-[#17a673] bg-gradient-to-l from-[#17a673]/5 to-[#0b6e4a]/5 shadow-xl shadow-[#17a673]/10"
                     : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-lg",
                 )}
               >
@@ -115,27 +115,27 @@ export function FaqSection() {
                       className={cn(
                         "w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm transition-all duration-300",
                         openIndex === index
-                          ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white"
+                          ? "bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white"
                           : "bg-slate-100 text-slate-500 group-hover:bg-slate-200",
                       )}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div className="text-right">
-                      <span className="font-bold text-lg text-[#0f172a] block">{faq.question}</span>
-                      <span className="text-xs text-[#00b4d8] font-medium">{faq.category}</span>
+                      <span className="font-bold text-lg text-[#111413] block">{faq.question}</span>
+                      <span className="text-xs text-[#17a673] font-medium">{faq.category}</span>
                     </div>
                   </div>
                   <div
                     className={cn(
                       "p-3 rounded-xl transition-all duration-300 mr-4 flex-shrink-0",
                       openIndex === index
-                        ? "bg-gradient-to-l from-[#00b4d8] to-[#0077b6] rotate-180"
+                        ? "bg-gradient-to-l from-[#17a673] to-[#0b6e4a] rotate-180"
                         : "bg-slate-100 group-hover:bg-slate-200",
                     )}
                   >
                     <ChevronDown
-                      className={cn("h-5 w-5 transition-colors", openIndex === index ? "text-white" : "text-[#0077b6]")}
+                      className={cn("h-5 w-5 transition-colors", openIndex === index ? "text-white" : "text-[#0b6e4a]")}
                     />
                   </div>
                 </button>
@@ -154,13 +154,13 @@ export function FaqSection() {
 
         <div className="text-center mt-16">
           <div className="inline-flex flex-col sm:flex-row items-center gap-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 shadow-lg">
-            <MessageCircle className="h-10 w-10 text-[#0077b6]" />
+            <MessageCircle className="h-10 w-10 text-[#0b6e4a]" />
             <div className="text-center sm:text-right">
               <p className="text-slate-600 mb-1">لديك سؤال آخر؟</p>
-              <p className="font-bold text-[#0f172a]">تواصل معنا مباشرة</p>
+              <p className="font-bold text-[#111413]">تواصل معنا مباشرة</p>
             </div>
             <a href="tel:0505557816">
-              <button className="btn-shine bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-[#00b4d8]/25 hover:shadow-xl hover:scale-105 transition-all duration-300">
+              <button className="btn-shine bg-gradient-to-l from-[#17a673] to-[#0b6e4a] text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-[#17a673]/25 hover:shadow-xl hover:scale-105 transition-all duration-300">
                 اتصل بنا: 0505557816
               </button>
             </a>
