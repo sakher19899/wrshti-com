@@ -15,6 +15,8 @@ const nextConfig = {
     return [
       { source: `/${enc("خدمات")}/:slug`, destination: "/services/:slug" },
       { source: `/${enc("مناطق")}/:slug`, destination: "/areas/:slug" },
+      { source: "/خدمات/:slug", destination: "/services/:slug" },
+      { source: "/مناطق/:slug", destination: "/areas/:slug" },
     ]
   },
 }

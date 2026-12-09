@@ -9,19 +9,34 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 
+// Slugs can arrive encoded once, twice, or not at all depending on the host.
+function decodeSlug(slug: string) {
+  let s = slug
+  for (let i = 0; i < 3; i++) {
+    try {
+      const d = decodeURIComponent(s)
+      if (d === s) break
+      s = d
+    } catch {
+      break
+    }
+  }
+  return s.normalize("NFC")
+}
+
 type Props = {
   params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
   return services.map((service) => ({
-    slug: encodeURIComponent(service.slug),
+    slug: service.slug,
   }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const decodedSlug = decodeURIComponent(slug)
+  const decodedSlug = decodeSlug(slug)
   const service = services.find((s) => s.slug === decodedSlug)
 
   if (!service) {
@@ -45,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params
-  const decodedSlug = decodeURIComponent(slug)
+  const decodedSlug = decodeSlug(slug)
   const service = services.find((s) => s.slug === decodedSlug)
 
   if (!service) {
