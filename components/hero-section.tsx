@@ -26,7 +26,7 @@ export function HeroSection() {
           <div className="text-center lg:text-right order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 bg-gradient-to-l from-[#00b4d8]/20 to-[#0077b6]/20 border border-[#00b4d8]/40 text-[#00b4d8] px-6 py-3 rounded-full text-sm font-semibold mb-8 backdrop-blur-md shadow-lg shadow-[#00b4d8]/10">
               <Sparkles className="h-4 w-4" />
-              <span>خدمة 24/7 في جميع أحياء الرياض</span>
+              <span>الهندسة الفاخرة · يومياً من 9 صباحاً حتى 9 مساءً</span>
               <span className="w-2 h-2 bg-[#00b4d8] rounded-full animate-pulse" />
             </div>
 
@@ -67,11 +67,11 @@ export function HeroSection() {
                   للحجز والاستفسار
                 </p>
                 <a
-                  href="tel:0562209221"
+                  href="tel:0505557816"
                   className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-l from-[#00b4d8] via-[#48cae4] to-[#0077b6] hover:opacity-80 transition-opacity tracking-wide"
                   dir="ltr"
                 >
-                  0562209221
+                  0505557816
                 </a>
               </div>
             </div>
@@ -87,7 +87,7 @@ export function HeroSection() {
                   <span className="absolute top-0 left-0 w-full h-full bg-gradient-to-l from-white/0 via-white/20 to-white/0 -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                 </Button>
               </a>
-              <a href="tel:0562209221" className="group">
+              <a href="tel:0505557816" className="group">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto relative overflow-hidden bg-gradient-to-l from-[#00b4d8] to-[#0077b6] hover:from-[#48cae4] hover:to-[#00b4d8] text-white font-bold text-lg px-10 py-7 rounded-2xl shadow-2xl shadow-[#00b4d8]/30 transition-all duration-300 hover:shadow-[#00b4d8]/50 hover:scale-105"
@@ -96,7 +96,7 @@ export function HeroSection() {
                   <span>اتصل الآن</span>
                 </Button>
               </a>
-              <a href="https://wa.me/966562209221" target="_blank" rel="noopener noreferrer" className="group">
+              <a href="https://wa.me/966505557816" target="_blank" rel="noopener noreferrer" className="group">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto relative overflow-hidden bg-[#25D366] hover:bg-[#20c05c] text-white font-bold text-lg px-10 py-7 rounded-2xl shadow-2xl shadow-[#25D366]/30 transition-all duration-300 hover:scale-105"

@@ -14,9 +14,9 @@ const cairo = Cairo({
 })
 
 export const metadata: Metadata = {
-  title: "ورشتي | ورشة متنقلة في الرياض - صيانة سيارات متنقلة 0562209221",
+  title: "ورشتي | ورشة متنقلة في الرياض - صيانة سيارات متنقلة 0505557816",
   description:
-    "ورشتي - أفضل ورشة متنقلة في الرياض. كهربائي سيارات متنقل وميكانيكي محترف يصل إليك. فحص كمبيوتر السيارة، تغيير فحمات، مقصات، توضيب قير ومكينة. خدمة صيانة السيارات في المنزل شمال وغرب الرياض. اتصل 0562209221",
+    "ورشتي - أفضل ورشة متنقلة في الرياض. كهربائي سيارات متنقل وميكانيكي محترف يصل إليك. فحص كمبيوتر السيارة، تغيير فحمات، مقصات، توضيب قير ومكينة. خدمة صيانة السيارات في المنزل شمال وغرب الرياض. اتصل 0505557816",
   keywords: [
     "ورشتي",
     "wrshti",
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     locale: "ar_SA",
     url: "https://wrshti.com",
     siteName: "ورشتي - ورشة متنقلة في الرياض",
-    title: "ورشتي | ورشة متنقلة في الرياض - صيانة سيارات متنقلة 0562209221",
+    title: "ورشتي | ورشة متنقلة في الرياض - صيانة سيارات متنقلة 0505557816",
     description: "ورشتي - أفضل ورشة سيارات متنقلة في الرياض. كهربائي وميكانيكي سيارات متنقل، فحص كمبيوتر، صيانة دورية",
   },
   twitter: {
     card: "summary_large_image",
     title: "ورشتي | ورشة متنقلة في الرياض",
-    description: "ورشتي - أفضل خدمة ورشة سيارات متنقلة في الرياض - اتصل 0562209221",
+    description: "ورشتي - أفضل خدمة ورشة سيارات متنقلة في الرياض - اتصل 0505557816",
   },
   alternates: {
     canonical: "https://wrshti.com",
@@ -95,13 +95,15 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               name: "ورشتي - ورشة متنقلة في الرياض",
+              alternateName: ["الهندسة الفاخرة", "Luxury Engineering"],
+              hasMap: "https://maps.app.goo.gl/qngm5GyeHxGwkpZe6",
               description:
                 "ورشتي - أفضل ورشة سيارات متنقلة في الرياض. كهربائي وميكانيكي سيارات متنقل، فحص كمبيوتر، صيانة دورية",
-              telephone: "+966562209221",
+              telephone: "+966505557816",
               url: "https://wrshti.com",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "صناعية أم الحمام",
+                streetAddress: "المركز رقم 4، صناعية المهيلب، حي أم الحمام الشرقي",
                 addressLocality: "الرياض",
                 addressRegion: "الرياض",
                 addressCountry: "SA",
@@ -124,8 +126,8 @@ export default function RootLayout({
               openingHoursSpecification: {
                 "@type": "OpeningHoursSpecification",
                 dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "08:00",
-                closes: "22:00",
+                opens: "09:00",
+                closes: "21:00",
               },
             }),
           }}
@@ -140,7 +142,7 @@ export default function RootLayout({
               provider: {
                 "@type": "LocalBusiness",
                 name: "ورشتي - ورشة متنقلة في الرياض",
-                telephone: "+966562209221",
+                telephone: "+966505557816",
               },
               areaServed: "الرياض",
               hasOfferCatalog: {

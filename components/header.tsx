@@ -69,7 +69,7 @@ export function Header() {
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2 text-slate-300">
                 <Clock className="h-3.5 w-3.5 text-[#00b4d8]" />
-                <span>متاحين 24/7 على مدار الساعة</span>
+                <span>يومياً من 9 صباحاً حتى 9 مساءً</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
                 <Star className="h-3.5 w-3.5 text-yellow-400 fill-yellow-400" />
@@ -78,7 +78,7 @@ export function Header() {
             </div>
             <div className="flex items-center gap-4">
               <a
-                href="https://wa.me/966562209221"
+                href="https://wa.me/966505557816"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-slate-300 hover:text-green-400 transition-colors"
@@ -88,11 +88,11 @@ export function Header() {
               </a>
               <div className="w-px h-4 bg-white/20" />
               <a
-                href="tel:0562209221"
+                href="tel:0505557816"
                 className="flex items-center gap-2 text-slate-300 hover:text-[#00b4d8] transition-colors"
               >
                 <Phone className="h-3.5 w-3.5" />
-                <span>0562209221</span>
+                <span>0505557816</span>
               </a>
             </div>
           </div>
@@ -142,7 +142,7 @@ export function Header() {
             </nav>
 
             <div className="hidden md:flex items-center gap-3">
-              <a href="https://wa.me/966562209221" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/966505557816" target="_blank" rel="noopener noreferrer">
                 <Button
                   variant="outline"
                   className="border-green-500/30 bg-green-500/10 text-green-400 hover:bg-green-500/20 hover:text-green-300 hover:border-green-500/50 rounded-xl transition-colors duration-200"
@@ -151,10 +151,10 @@ export function Header() {
                   واتساب
                 </Button>
               </a>
-              <a href="tel:0562209221">
+              <a href="tel:0505557816">
                 <Button className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] hover:from-[#00c4e8] hover:to-[#0087c6] text-white font-bold rounded-xl shadow-lg transition-all duration-200 hover:scale-105">
                   <Phone className="h-4 w-4 ml-2" />
-                  0562209221
+                  0505557816
                 </Button>
               </a>
             </div>
@@ -196,7 +196,7 @@ export function Header() {
                 </a>
               ))}
               <div className="flex gap-2 mt-4 pt-4 border-t border-white/10">
-                <a href="https://wa.me/966562209221" target="_blank" rel="noopener noreferrer" className="flex-1">
+                <a href="https://wa.me/966505557816" target="_blank" rel="noopener noreferrer" className="flex-1">
                   <Button
                     variant="outline"
                     className="w-full border-green-500/30 bg-green-500/10 text-green-400 rounded-xl"
@@ -205,7 +205,7 @@ export function Header() {
                     واتساب
                   </Button>
                 </a>
-                <a href="tel:0562209221" className="flex-1">
+                <a href="tel:0505557816" className="flex-1">
                   <Button className="w-full bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white font-bold rounded-xl">
                     <Phone className="h-4 w-4 ml-2" />
                     اتصل الآن

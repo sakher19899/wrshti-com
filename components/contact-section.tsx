@@ -110,7 +110,7 @@ export function ContactSection() {
 ━━━━━━━━━━━━━━━`
 
     setTimeout(() => {
-      window.open(`https://wa.me/966562209221?text=${encodeURIComponent(message)}`, "_blank")
+      window.open(`https://wa.me/966505557816?text=${encodeURIComponent(message)}`, "_blank")
       setIsSubmitting(false)
     }, 500)
   }
@@ -139,22 +139,22 @@ export function ContactSection() {
     [formData.carBrand, formData.service, formData.area, formData.urgency].filter(Boolean).length * 25
 
   const contactInfo = [
-    { icon: Phone, title: "اتصل بنا", value: "0562209221", href: "tel:0562209221", color: "from-blue-500 to-cyan-500" },
+    { icon: Phone, title: "اتصل بنا", value: "0505557816", href: "tel:0505557816", color: "from-blue-500 to-cyan-500" },
     {
       icon: MessageCircle,
       title: "واتساب",
       value: "راسلنا الآن",
-      href: "https://wa.me/966562209221",
+      href: "https://wa.me/966505557816",
       color: "from-green-500 to-emerald-500",
     },
     {
       icon: MapPin,
-      title: "منطقة الخدمة",
-      value: "شمال وغرب الرياض",
-      href: "#areas",
+      title: "موقعنا",
+      value: "المركز 4 - صناعية المهيلب، أم الحمام الشرقي",
+      href: "https://maps.app.goo.gl/qngm5GyeHxGwkpZe6",
       color: "from-rose-500 to-pink-500",
     },
-    { icon: Clock, title: "ساعات العمل", value: "24 ساعة / 7 أيام", href: "#", color: "from-amber-500 to-orange-500" },
+    { icon: Clock, title: "ساعات العمل", value: "9 صباحاً - 9 مساءً", href: "#", color: "from-amber-500 to-orange-500" },
   ]
 
   const steps = [
@@ -477,15 +477,15 @@ export function ContactSection() {
                 </div>
                 <p className="text-lg text-slate-400 mb-4">للتواصل المباشر</p>
                 <a
-                  href="tel:0562209221"
+                  href="tel:0505557816"
                   className="text-5xl md:text-6xl font-black text-gradient hover:opacity-80 transition-opacity block"
                   dir="ltr"
                 >
-                  0562209221
+                  0505557816
                 </a>
                 <p className="mt-6 text-slate-400 flex items-center justify-center gap-2">
                   <CheckCircle className="h-5 w-5 text-emerald-400" />
-                  متاحون على مدار الساعة لخدمتكم
+                  نسعد بخدمتكم يومياً من 9 صباحاً حتى 9 مساءً
                 </p>
               </div>
             </div>

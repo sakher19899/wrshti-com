@@ -175,9 +175,9 @@ export function ServicesSection() {
               بالإضافة إلى <strong className="text-[#0077b6]">خدمة اصلاح السيارات</strong> و
               <strong className="text-[#0077b6]"> الصيانة الدورية</strong> الشاملة
             </p>
-            <a href="tel:0562209221">
+            <a href="tel:0505557816">
               <button className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white px-6 sm:px-8 md:px-12 py-3 sm:py-4 md:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg lg:text-xl shadow-2xl shadow-[#00b4d8]/30 hover:shadow-[#00b4d8]/50 hover:scale-105 transition-all duration-300">
-                اتصل للاستفسار: 0562209221
+                اتصل للاستفسار: 0505557816
               </button>
             </a>
           </div>

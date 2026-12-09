@@ -8,7 +8,7 @@ const faqs = [
   {
     question: "كم سعر الورشة المتنقلة في الرياض؟",
     answer:
-      "تختلف أسعار خدمات الورشة المتنقلة حسب نوع الخدمة المطلوبة. تبدأ رسوم الكشف من 100 ريال، وتشمل تشخيص العطل. للحصول على تسعيرة دقيقة لحالتك، يرجى الاتصال بنا على 0562209221 وسنقدم لك عرض سعر مجاني.",
+      "تختلف أسعار خدمات الورشة المتنقلة حسب نوع الخدمة المطلوبة. تبدأ رسوم الكشف من 100 ريال، وتشمل تشخيص العطل. للحصول على تسعيرة دقيقة لحالتك، يرجى الاتصال بنا على 0505557816 وسنقدم لك عرض سعر مجاني.",
     category: "الأسعار",
   },
   {
@@ -159,9 +159,9 @@ export function FaqSection() {
               <p className="text-slate-600 mb-1">لديك سؤال آخر؟</p>
               <p className="font-bold text-[#0f172a]">تواصل معنا مباشرة</p>
             </div>
-            <a href="tel:0562209221">
+            <a href="tel:0505557816">
               <button className="btn-shine bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-[#00b4d8]/25 hover:shadow-xl hover:scale-105 transition-all duration-300">
-                اتصل بنا: 0562209221
+                اتصل بنا: 0505557816
               </button>
             </a>
           </div>

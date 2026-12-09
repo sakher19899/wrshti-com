@@ -51,7 +51,7 @@ export function Footer() {
               </div>
               <div>
                 <span className="font-black text-lg sm:text-xl text-white block">ورشتي</span>
-                <span className="text-[10px] sm:text-xs text-[#00b4d8]">wrshti.com</span>
+                <span className="text-[10px] sm:text-xs text-[#00b4d8]">الهندسة الفاخرة · Luxury Engineering</span>
               </div>
             </div>
             <p className="text-slate-400 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
@@ -60,13 +60,13 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               <a
-                href="tel:0562209221"
+                href="tel:0505557816"
                 className="w-9 h-9 sm:w-10 sm:h-10 bg-white/5 hover:bg-[#00b4d8]/20 rounded-lg sm:rounded-xl flex items-center justify-center transition-colors border border-white/10"
               >
                 <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-[#00b4d8]" />
               </a>
               <a
-                href="https://wa.me/966562209221"
+                href="https://wa.me/966505557816"
                 className="w-9 h-9 sm:w-10 sm:h-10 bg-white/5 hover:bg-emerald-500/20 rounded-lg sm:rounded-xl flex items-center justify-center transition-colors border border-white/10"
               >
                 <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" />
@@ -132,20 +132,20 @@ export function Footer() {
             <ul className="space-y-4 sm:space-y-5">
               <li>
                 <a
-                  href="tel:0562209221"
+                  href="tel:0505557816"
                   className="flex items-center gap-3 sm:gap-4 text-slate-400 hover:text-[#00b4d8] transition-colors group"
                 >
                   <div className="bg-white/5 p-2.5 sm:p-3 rounded-lg sm:rounded-xl group-hover:bg-[#00b4d8]/20 transition-colors border border-white/10">
                     <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
                   <span dir="ltr" className="font-bold text-sm sm:text-base">
-                    0562209221
+                    0505557816
                   </span>
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/966562209221"
+                  href="https://wa.me/966505557816"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 sm:gap-4 text-slate-400 hover:text-emerald-400 transition-colors group"
@@ -157,19 +157,24 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <div className="flex items-center gap-3 sm:gap-4 text-slate-400">
-                  <div className="bg-white/5 p-2.5 sm:p-3 rounded-lg sm:rounded-xl border border-white/10">
+                <a
+                  href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 sm:gap-4 text-slate-400 hover:text-[#00b4d8] transition-colors group"
+                >
+                  <div className="bg-white/5 p-2.5 sm:p-3 rounded-lg sm:rounded-xl group-hover:bg-[#00b4d8]/20 transition-colors border border-white/10">
                     <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
-                  <span className="text-sm sm:text-base">صناعية أم الحمام - الرياض</span>
-                </div>
+                  <span className="text-sm sm:text-base">المركز رقم 4 - صناعية المهيلب، حي أم الحمام الشرقي - الرياض</span>
+                </a>
               </li>
               <li>
                 <div className="flex items-center gap-3 sm:gap-4 text-slate-400">
                   <div className="bg-white/5 p-2.5 sm:p-3 rounded-lg sm:rounded-xl border border-white/10">
                     <Clock className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
-                  <span className="text-sm sm:text-base">24 ساعة / 7 أيام</span>
+                  <span className="text-sm sm:text-base">يومياً من 9 صباحاً حتى 9 مساءً</span>
                 </div>
               </li>
             </ul>

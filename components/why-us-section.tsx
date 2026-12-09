@@ -44,7 +44,7 @@ const features = [
 const stats = [
   { value: "+5000", label: "عميل راضٍ" },
   { value: "10+", label: "سنوات خبرة" },
-  { value: "24/7", label: "خدمة متاحة" },
+  { value: "9ص - 9م", label: "يومياً" },
   { value: "30", label: "دقيقة للوصول" },
 ]
 

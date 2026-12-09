@@ -58,7 +58,7 @@ export function AreasSection() {
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-4xl mx-auto leading-relaxed px-2">
             نفتخر بتقديم خدمات <strong className="text-[#0077b6]">ورشة سيارات متنقلة</strong> لجميع سكان شمال وغرب
-            الرياض. موقعنا الرئيسي في <strong className="text-[#0077b6]">صناعية أم الحمام - مدينة الرياض</strong>، سواء
+            الرياض. موقعنا الرئيسي في <strong className="text-[#0077b6]">المركز رقم 4 - صناعية المهيلب، حي أم الحمام الشرقي - الرياض</strong>، سواء
             كنت تبحث عن <strong className="text-[#0077b6]">اقرب ورشة سيارات من موقعي</strong> أو{" "}
             <strong className="text-[#0077b6]">اقرب كهربائي سيارات من موقعي</strong>، فإن فريقنا جاهز للوصول إليك في
             أسرع وقت.
@@ -164,20 +164,29 @@ export function AreasSection() {
             </div>
             <div className="bg-emerald-500/20 border border-emerald-500/30 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mb-6 sm:mb-8 text-center">
               <p className="text-emerald-400 font-bold text-sm sm:text-base md:text-lg mb-1 sm:mb-2">موقعنا الرئيسي</p>
-              <p className="text-white text-base sm:text-lg md:text-xl">صناعية أم الحمام - مدينة الرياض</p>
+              <p className="text-white text-base sm:text-lg md:text-xl">المركز رقم 4 - صناعية المهيلب، حي أم الحمام الشرقي - الرياض</p>
+              <a
+                href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-3 text-emerald-300 hover:text-white text-sm sm:text-base font-semibold underline underline-offset-4"
+              >
+                <MapPin className="h-4 w-4" />
+                افتح الموقع على الخريطة
+              </a>
             </div>
             <div className="text-center">
               <p className="text-white/70 mb-4 sm:mb-6 max-w-2xl mx-auto text-xs sm:text-sm md:text-base px-2">
                 نوفر <strong className="text-[#00b4d8]">أفضل ورشة متنقلة في شمال وغرب الرياض</strong> مع خدمة{" "}
                 <strong className="text-[#00b4d8]">فحص السيارة بالكمبيوتر</strong> وجميع أعمال الصيانة.
               </p>
-              <a href="tel:0562209221">
+              <a href="tel:0505557816">
                 <Button
                   size="lg"
                   className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white hover:opacity-90 font-bold rounded-lg sm:rounded-xl shadow-lg shadow-[#00b4d8]/25 px-5 sm:px-6 md:px-8 text-sm sm:text-base"
                 >
                   <Phone className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                  اتصل الآن: 0562209221
+                  اتصل الآن: 0505557816
                 </Button>
               </a>
             </div>

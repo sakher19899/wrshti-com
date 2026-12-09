@@ -1,9 +1,8 @@
-import { services } from "@/lib/services-data"
+import { northAreas, westAreas } from "@/lib/areas-data"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
-import { Phone, MessageCircle, CheckCircle, ChevronLeft } from "lucide-react"
+import { Phone, MessageCircle, CheckCircle, MapPin, Building2, ChevronLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -13,46 +12,49 @@ type Props = {
   params: Promise<{ slug: string }>
 }
 
+const allAreas = [...northAreas, ...westAreas]
+
 export async function generateStaticParams() {
-  return services.map((service) => ({
-    slug: service.slug,
+  return allAreas.map((area) => ({
+    slug: encodeURIComponent(area.slug),
   }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const decodedSlug = decodeURIComponent(slug)
-  const service = services.find((s) => s.slug === decodedSlug)
+  const area = allAreas.find((a) => a.slug === decodedSlug)
 
-  if (!service) {
-    return { title: "الخدمة غير موجودة" }
+  if (!area) {
+    return { title: "المنطقة غير موجودة" }
   }
 
   return {
-    title: `${service.title} | ورشتي - ورشة متنقلة في الرياض`,
-    description: `${service.fullDesc} اتصل الآن 0562209221`,
-    keywords: service.keywords,
+    title: `ورشة متنقلة ${area.name} | ورشتي - صيانة سيارات متنقلة الرياض`,
+    description: `${area.fullDescription} اتصل الآن 0505557816`,
+    keywords: [area.keywords, "ورشة متنقلة", "صيانة سيارات", area.name, "الرياض"],
     openGraph: {
-      title: `${service.title} | ورشتي`,
-      description: service.shortDesc,
-      url: `https://wrshti.com/خدمات/${decodedSlug}`,
+      title: `ورشة متنقلة ${area.name} | ورشتي`,
+      description: area.description,
+      url: `https://wrshti.com/مناطق/${decodedSlug}`,
     },
     alternates: {
-      canonical: `https://wrshti.com/خدمات/${decodedSlug}`,
+      canonical: `https://wrshti.com/مناطق/${decodedSlug}`,
     },
   }
 }
 
-export default async function ServicePage({ params }: Props) {
+export default async function AreaPage({ params }: Props) {
   const { slug } = await params
   const decodedSlug = decodeURIComponent(slug)
-  const service = services.find((s) => s.slug === decodedSlug)
+  const area = allAreas.find((a) => a.slug === decodedSlug)
 
-  if (!service) {
+  if (!area) {
     notFound()
   }
 
-  const otherServices = services.filter((s) => s.slug !== decodedSlug).slice(0, 4)
+  const isNorthArea = northAreas.some((a) => a.slug === decodedSlug)
+  const otherAreas = (isNorthArea ? northAreas : westAreas).filter((a) => a.slug !== decodedSlug).slice(0, 4)
 
   return (
     <>
@@ -62,7 +64,7 @@ export default async function ServicePage({ params }: Props) {
         <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a]">
             <div className="absolute top-0 right-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#00b4d8]/20 rounded-full blur-[80px] sm:blur-[100px] md:blur-[120px]" />
-            <div className="absolute bottom-0 left-0 w-[250px] sm:w-[300px] md:w-[400px] h-[250px] sm:h-[300px] md:h-[400px] bg-[#0077b6]/20 rounded-full blur-[60px] sm:blur-[80px] md:blur-[100px]" />
+            <div className="absolute bottom-0 left-0 w-[250px] sm:w-[300px] md:w-[400px] h-[250px] sm:h-[300px] md:h-[400px] bg-emerald-500/20 rounded-full blur-[60px] sm:blur-[80px] md:blur-[100px]" />
           </div>
 
           <div className="container mx-auto px-4 sm:px-6 relative">
@@ -72,75 +74,63 @@ export default async function ServicePage({ params }: Props) {
                 الرئيسية
               </Link>
               <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
-              <Link href="/#services" className="hover:text-[#00b4d8] transition-colors">
-                خدماتنا
+              <Link href="/#areas" className="hover:text-[#00b4d8] transition-colors">
+                مناطق الخدمة
               </Link>
               <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span className="text-[#00b4d8]">{service.title}</span>
+              <span className="text-[#00b4d8]">{area.name}</span>
             </nav>
 
-            <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-[#00b4d8]/20 text-[#00b4d8] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
-                  <service.icon className="h-3 w-3 sm:h-4 sm:w-4" />
-                  خدمة متنقلة
-                </div>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-white mb-4 sm:mb-6 leading-tight">
-                  {service.title}
-                  <span className="block text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-[#00b4d8] mt-2">
-                    في الرياض
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="inline-flex items-center gap-2 bg-[#00b4d8]/20 text-[#00b4d8] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
+                <MapPin className="h-3 w-3 sm:h-4 sm:w-4" />
+                {isNorthArea ? "شمال الرياض" : "غرب الرياض"}
+                {area.isMain && (
+                  <span className="bg-emerald-500 text-white text-[10px] sm:text-xs px-2 py-0.5 rounded-full mr-2">
+                    موقعنا الرئيسي
                   </span>
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg text-white/80 leading-relaxed mb-6 sm:mb-8">
-                  {service.fullDesc}
-                </p>
-                <div className="flex flex-wrap gap-3 sm:gap-4">
-                  <a href="tel:0562209221">
-                    <Button
-                      size="lg"
-                      className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white font-bold rounded-xl shadow-lg shadow-[#00b4d8]/30 text-sm sm:text-base"
-                    >
-                      <Phone className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                      اتصل الآن
-                    </Button>
-                  </a>
-                  <a href="https://wa.me/966562209221" target="_blank" rel="noopener noreferrer">
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="border-2 border-green-500 text-green-500 hover:bg-green-500 hover:text-white font-bold rounded-xl bg-transparent text-sm sm:text-base"
-                    >
-                      <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                      واتساب
-                    </Button>
-                  </a>
-                </div>
+                )}
               </div>
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-l from-[#00b4d8]/30 to-[#0077b6]/30 rounded-2xl sm:rounded-3xl blur-xl" />
-                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
-                  <Image
-                    src={service.image || "/placeholder.svg"}
-                    alt={service.title}
-                    width={600}
-                    height={400}
-                    className="w-full h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px] object-cover"
-                    priority
-                  />
-                </div>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-white mb-4 sm:mb-6 leading-tight">
+                ورشة متنقلة في
+                <span className="block text-[#00b4d8] mt-2">{area.name}</span>
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg text-white/80 leading-relaxed mb-6 sm:mb-8 max-w-3xl mx-auto px-2">
+                {area.fullDescription}
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+                <a href="tel:0505557816">
+                  <Button
+                    size="lg"
+                    className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white font-bold rounded-xl shadow-lg shadow-[#00b4d8]/30 text-sm sm:text-base"
+                  >
+                    <Phone className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
+                    اتصل الآن
+                  </Button>
+                </a>
+                <a href="https://wa.me/966505557816" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-2 border-green-500 text-green-500 hover:bg-green-500 hover:text-white font-bold rounded-xl bg-transparent text-sm sm:text-base"
+                  >
+                    <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
+                    واتساب
+                  </Button>
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Features Section */}
+        {/* Services in Area */}
         <section className="py-12 sm:py-16 md:py-20 bg-white">
           <div className="container mx-auto px-4 sm:px-6">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[#0f172a] mb-8 sm:mb-10 md:mb-12">
-              مميزات خدمة <span className="text-[#0077b6]">{service.title}</span>
+              خدماتنا المتوفرة في <span className="text-[#0077b6]">{area.name}</span>
             </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
-              {service.features.map((feature, index) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 max-w-4xl mx-auto">
+              {area.services.map((service, index) => (
                 <div
                   key={index}
                   className="bg-slate-50 border border-slate-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 hover:shadow-lg hover:border-[#00b4d8] transition-all duration-300"
@@ -149,7 +139,7 @@ export default async function ServicePage({ params }: Props) {
                     <div className="bg-gradient-to-l from-[#00b4d8] to-[#0077b6] p-2 sm:p-3 rounded-lg sm:rounded-xl flex-shrink-0">
                       <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-white" />
                     </div>
-                    <span className="font-bold text-sm sm:text-base md:text-lg text-[#0f172a]">{feature}</span>
+                    <span className="font-bold text-sm sm:text-base md:text-lg text-[#0f172a]">{service}</span>
                   </div>
                 </div>
               ))}
@@ -162,22 +152,22 @@ export default async function ServicePage({ params }: Props) {
           <div className="absolute inset-0 bg-gradient-to-l from-[#00b4d8] to-[#0077b6]" />
           <div className="container mx-auto px-4 sm:px-6 relative text-center">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6">
-              تحتاج خدمة {service.title}؟
+              تحتاج ورشة متنقلة في {area.name}؟
             </h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 mb-6 sm:mb-8 max-w-2xl mx-auto px-2">
-              فريقنا جاهز للوصول إليك في أي مكان بالرياض. اتصل الآن واحصل على الخدمة في موقعك!
+              فريقنا جاهز للوصول إليك في {area.name}. اتصل الآن واحصل على أفضل خدمة صيانة سيارات متنقلة!
             </p>
             <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-              <a href="tel:0562209221">
+              <a href="tel:0505557816">
                 <Button
                   size="lg"
                   className="bg-white text-[#0077b6] hover:bg-slate-100 font-bold rounded-xl px-4 sm:px-6 md:px-8 text-sm sm:text-base"
                 >
                   <Phone className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                  0562209221
+                  0505557816
                 </Button>
               </a>
-              <a href="https://wa.me/966562209221" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/966505557816" target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
                   className="bg-green-500 text-white hover:bg-green-600 font-bold rounded-xl px-4 sm:px-6 md:px-8 text-sm sm:text-base"
@@ -190,34 +180,34 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
 
-        {/* Other Services */}
+        {/* Other Areas */}
         <section className="py-12 sm:py-16 md:py-20 bg-slate-50">
           <div className="container mx-auto px-4 sm:px-6">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[#0f172a] mb-8 sm:mb-10 md:mb-12">
-              خدمات أخرى قد تهمك
+              مناطق أخرى نخدمها في {isNorthArea ? "شمال" : "غرب"} الرياض
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-              {otherServices.map((s, index) => (
+              {otherAreas.map((a, index) => (
                 <Link
                   key={index}
-                  href={`/خدمات/${s.slug}`}
+                  href={`/مناطق/${a.slug}`}
                   className="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 hover:shadow-lg hover:border-[#00b4d8] transition-all duration-300 group"
                 >
                   <div className="bg-slate-100 group-hover:bg-gradient-to-l group-hover:from-[#00b4d8] group-hover:to-[#0077b6] p-2 sm:p-3 rounded-lg sm:rounded-xl w-fit mb-3 sm:mb-4 transition-all duration-300">
-                    <s.icon className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-[#0077b6] group-hover:text-white transition-colors" />
+                    <Building2 className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-[#0077b6] group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="font-bold text-sm sm:text-base md:text-lg text-[#0f172a] mb-1 sm:mb-2">{s.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-500 line-clamp-2">{s.shortDesc}</p>
+                  <h3 className="font-bold text-sm sm:text-base md:text-lg text-[#0f172a] mb-1 sm:mb-2">{a.name}</h3>
+                  <p className="text-xs sm:text-sm text-slate-500">{a.keywords}</p>
                 </Link>
               ))}
             </div>
             <div className="text-center mt-8 sm:mt-10">
-              <Link href="/#services">
+              <Link href="/#areas">
                 <Button
                   variant="outline"
                   className="border-2 border-[#0077b6] text-[#0077b6] hover:bg-[#0077b6] hover:text-white font-bold rounded-xl bg-transparent text-sm sm:text-base"
                 >
-                  عرض جميع الخدمات
+                  عرض جميع المناطق
                 </Button>
               </Link>
             </div>

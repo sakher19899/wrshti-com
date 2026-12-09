@@ -45,7 +45,7 @@ export function WhatsAppButton() {
       </div>
 
       <a
-        href="https://wa.me/966562209221"
+        href="https://wa.me/966505557816"
         target="_blank"
         rel="noopener noreferrer"
         className="group block"
