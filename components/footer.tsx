@@ -158,7 +158,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6"
+                  href="https://maps.app.goo.gl/k3i1XvGZmLywMFH56"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 sm:gap-4 text-slate-400 hover:text-[#17a673] transition-colors group"

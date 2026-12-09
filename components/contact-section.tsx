@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
+import { trackContact } from "@/components/contact-tracking"
 
 const carBrands = [
   "تويوتا",
@@ -113,6 +114,7 @@ export function ContactSection() {
 ⏰ الاستعجال: ${formData.urgency}
 ━━━━━━━━━━━━━━━`
 
+    trackContact("whatsapp", "order-form")
     setTimeout(() => {
       window.open(`https://wa.me/966505557816?text=${encodeURIComponent(message)}`, "_blank")
       setIsSubmitting(false)
@@ -155,7 +157,7 @@ export function ContactSection() {
       icon: MapPin,
       title: "موقعنا",
       value: "المركز 4 - صناعية المهيلب، أم الحمام الشرقي",
-      href: "https://maps.app.goo.gl/qngm5GyeHxGwkpZe6",
+      href: "https://maps.app.goo.gl/k3i1XvGZmLywMFH56",
       color: "from-[#e8b220] to-[#c98a00]",
     },
     { icon: Clock, title: "ساعات العمل", value: "9 صباحاً - 9 مساءً", href: "#contact", color: "from-[#1d2421] to-[#3a4540]" },
@@ -549,7 +551,7 @@ export function ContactSection() {
             <div className="flex flex-col rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-white">
               <iframe
                 title="موقع مركز الهندسة الفاخرة لصيانة السيارات على الخريطة"
-                src="https://maps.google.com/maps?q=24.6995296,46.654646&z=16&hl=ar&output=embed"
+                src="https://maps.google.com/maps?q=%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%87%20%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1%D8%A9%20%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA&ll=24.6995167,46.6548495&z=16&hl=ar&output=embed"
                 className="w-full flex-1 min-h-[280px] sm:min-h-[340px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -557,7 +559,7 @@ export function ContactSection() {
               />
               <div className="p-4 sm:p-5 flex flex-col sm:flex-row gap-3">
                 <a
-                  href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6"
+                  href="https://maps.app.goo.gl/k3i1XvGZmLywMFH56"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1"

@@ -165,7 +165,7 @@ export function AreasSection() {
               <p className="text-amber-400 font-bold text-sm sm:text-base md:text-lg mb-1 sm:mb-2">موقعنا الرئيسي</p>
               <p className="text-white text-base sm:text-lg md:text-xl">المركز رقم 4 - صناعية المهيلب، حي أم الحمام الشرقي - الرياض</p>
               <a
-                href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6"
+                href="https://maps.app.goo.gl/k3i1XvGZmLywMFH56"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-3 text-amber-300 hover:text-white text-sm sm:text-base font-semibold underline underline-offset-4"

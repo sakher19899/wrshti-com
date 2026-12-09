@@ -51,10 +51,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `ورشة متنقلة ${area.name} | مركز الهندسة الفاخرة`,
       description: area.description,
-      url: `https://wrshti.com/مناطق/${decodedSlug}`,
+      url: `https://www.wrshti.com/مناطق/${decodedSlug}`,
     },
     alternates: {
-      canonical: `https://wrshti.com/مناطق/${decodedSlug}`,
+      canonical: `https://www.wrshti.com/مناطق/${decodedSlug}`,
     },
   }
 }

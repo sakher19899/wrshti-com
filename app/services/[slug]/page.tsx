@@ -50,10 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${service.title} | مركز الهندسة الفاخرة`,
       description: service.shortDesc,
-      url: `https://wrshti.com/خدمات/${decodedSlug}`,
+      url: `https://www.wrshti.com/خدمات/${decodedSlug}`,
     },
     alternates: {
-      canonical: `https://wrshti.com/خدمات/${decodedSlug}`,
+      canonical: `https://www.wrshti.com/خدمات/${decodedSlug}`,
     },
   }
 }

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Cairo } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script"
+import { ContactTracking } from "@/components/contact-tracking"
 import "./globals.css"
 
 const cairo = Cairo({
@@ -14,7 +15,7 @@ const cairo = Cairo({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wrshti.com"),
+  metadataBase: new URL("https://www.wrshti.com"),
   title: "مركز الهندسة الفاخرة لصيانة السيارات | ورشة متنقلة في الرياض 0505557816",
   description:
     "مركز الهندسة الفاخرة لصيانة السيارات - أم الحمام الشرقي، الرياض. ورشة متنقلة كهربائي سيارات متنقل وميكانيكي محترف يصل إليك. فحص كمبيوتر السيارة، تغيير فحمات، مقصات، توضيب قير ومكينة. خدمة صيانة السيارات في المنزل شمال وغرب الرياض. اتصل 0505557816",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ar_SA",
-    url: "https://wrshti.com",
+    url: "https://www.wrshti.com",
     siteName: "مركز الهندسة الفاخرة لصيانة السيارات",
     title: "مركز الهندسة الفاخرة لصيانة السيارات | ورشة متنقلة في الرياض",
     description: "فحص كمبيوتر، ميكانيكا وكهرباء السيارات - المركز رقم 4، صناعية المهيلب، أم الحمام الشرقي. اتصل 0505557816",
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
   alternates: {
-    canonical: "https://wrshti.com",
+    canonical: "https://www.wrshti.com",
   },
   generator: "v0.app",
   icons: {
@@ -103,18 +104,20 @@ export default function RootLayout({
               "@type": "AutoRepair",
               name: "مركز الهندسة الفاخرة لصيانة السيارات",
               alternateName: ["الهندسة الفاخرة", "Luxury Engineering", "ورشتي"],
-              image: "https://wrshti.com/og-image.jpg",
-              geo: { "@type": "GeoCoordinates", latitude: 24.6995296, longitude: 46.654646 },
-              hasMap: "https://maps.app.goo.gl/qngm5GyeHxGwkpZe6",
+              image: "https://www.wrshti.com/og-image.jpg",
+              geo: { "@type": "GeoCoordinates", latitude: 24.6995167, longitude: 46.6548495 },
+              hasMap: "https://maps.app.goo.gl/k3i1XvGZmLywMFH56",
+              sameAs: ["https://maps.app.goo.gl/k3i1XvGZmLywMFH56"],
               description:
                 "مركز الهندسة الفاخرة لصيانة السيارات في أم الحمام الشرقي بالرياض: فحص كمبيوتر، ميكانيكا وكهرباء السيارات، مع خدمة ورشة متنقلة.",
               telephone: "+966505557816",
-              url: "https://wrshti.com",
+              url: "https://www.wrshti.com",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "المركز رقم 4، صناعية المهيلب، حي أم الحمام الشرقي",
                 addressLocality: "الرياض",
                 addressRegion: "الرياض",
+                postalCode: "12326",
                 addressCountry: "SA",
               },
               areaServed: [
@@ -209,10 +212,10 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://wrshti.com" },
-                { "@type": "ListItem", position: 2, name: "خدماتنا", item: "https://wrshti.com/#services" },
-                { "@type": "ListItem", position: 3, name: "مناطق الخدمة", item: "https://wrshti.com/#areas" },
-                { "@type": "ListItem", position: 4, name: "تواصل معنا", item: "https://wrshti.com/#contact" },
+                { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://www.wrshti.com" },
+                { "@type": "ListItem", position: 2, name: "خدماتنا", item: "https://www.wrshti.com/#services" },
+                { "@type": "ListItem", position: 3, name: "مناطق الخدمة", item: "https://www.wrshti.com/#areas" },
+                { "@type": "ListItem", position: 4, name: "تواصل معنا", item: "https://www.wrshti.com/#contact" },
               ],
             }),
           }}
@@ -220,6 +223,7 @@ export default function RootLayout({
       </head>
       <body className={`${cairo.variable} font-sans antialiased`}>
         {children}
+        <ContactTracking />
         <Analytics />
       </body>
     </html>

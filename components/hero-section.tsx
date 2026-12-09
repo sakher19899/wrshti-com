@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, Car, Sparkles, MapPin, Clock, Shield, CheckCircle2 } from "lucide-react"
+import { Phone, MessageCircle, Car, Sparkles, MapPin, Star, Clock, Shield, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
@@ -57,6 +57,15 @@ export function HeroSection() {
                 <Sparkles className="h-4 w-4 text-[#e8b220]" />
                 <span>فحص كمبيوتر · ميكانيكا · كهرباء</span>
               </div>
+              <a
+                href="https://maps.app.goo.gl/k3i1XvGZmLywMFH56"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-slate-300 text-sm bg-white/5 px-4 py-2 rounded-full backdrop-blur-sm border border-[#e8b220]/40 hover:border-[#e8b220] transition-colors"
+              >
+                <Star className="h-4 w-4 text-[#e8b220] fill-[#e8b220]" />
+                <span>تقييم 5.0 على خرائط جوجل</span>
+              </a>
             </div>
 
             <div className="relative group mb-10">
@@ -138,7 +147,7 @@ export function HeroSection() {
             </div>
 
             <a
-              href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6"
+              href="https://maps.app.goo.gl/k3i1XvGZmLywMFH56"
               target="_blank"
               rel="noopener noreferrer"
               className="absolute -top-4 -left-4 group hidden md:block"

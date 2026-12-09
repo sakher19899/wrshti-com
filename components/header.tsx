@@ -105,7 +105,7 @@ export function Header() {
               </div>
               <div className="flex items-center gap-2 text-slate-300">
                 <MapPin className="h-3.5 w-3.5 text-[#e8b220]" />
-                <a href="https://maps.app.goo.gl/qngm5GyeHxGwkpZe6" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                <a href="https://maps.app.goo.gl/k3i1XvGZmLywMFH56" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                   المركز رقم 4 - صناعية المهيلب، أم الحمام الشرقي
                 </a>
               </div>
