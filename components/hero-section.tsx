@@ -128,7 +128,7 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="absolute -bottom-6 -right-6 group">
+            <div className="absolute -bottom-6 -right-2 sm:-right-6 group">
               <div className="absolute -inset-2 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] rounded-2xl blur-lg opacity-50" />
               <div className="relative bg-gradient-to-l from-[#00b4d8] to-[#0077b6] text-white p-6 rounded-2xl shadow-2xl animate-float-slow">
                 <Clock className="h-5 w-5 mb-1 opacity-80" />

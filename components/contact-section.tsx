@@ -183,7 +183,7 @@ export function ContactSection() {
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">4 خطوات سهلة فقط - اختر ولا تكتب شيء</p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid lg:grid-cols-2 gap-10 [&>*]:min-w-0">
           <Card className="border-0 shadow-2xl bg-white rounded-[2rem] overflow-hidden">
             <div className="h-2 bg-slate-100 relative overflow-hidden">
               <div
@@ -191,9 +191,9 @@ export function ContactSection() {
                 style={{ width: `${progressPercentage}%` }}
               />
             </div>
-            <CardContent className="p-6 md:p-8">
+            <CardContent className="p-4 sm:p-6 md:p-8">
               {/* Progress Steps */}
-              <div className="flex items-center justify-between mb-8 px-2">
+              <div className="flex items-center justify-between mb-8 sm:px-2">
                 {steps.map((s, index) => (
                   <div key={s.num} className="flex items-center">
                     <button
@@ -204,7 +204,7 @@ export function ContactSection() {
                       disabled={!isStepComplete(s.num - 1) && s.num > 1 && !isStepComplete(s.num)}
                     >
                       <div
-                        className={`w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                        className={`w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
                           isStepComplete(s.num)
                             ? "bg-gradient-to-l from-emerald-500 to-green-500 text-white shadow-lg shadow-emerald-500/30"
                             : step === s.num
@@ -220,7 +220,7 @@ export function ContactSection() {
                     </button>
                     {index < steps.length - 1 && (
                       <div
-                        className={`w-8 md:w-12 h-1 mx-1 rounded-full transition-all duration-300 ${
+                        className={`w-3 sm:w-8 md:w-12 h-1 mx-0.5 sm:mx-1 rounded-full transition-all duration-300 ${
                           isStepComplete(s.num) ? "bg-emerald-500" : "bg-slate-200"
                         }`}
                       />
@@ -471,14 +471,14 @@ export function ContactSection() {
                   }}
                 />
               </div>
-              <div className="relative p-10 md:p-12 text-center">
+              <div className="relative p-6 sm:p-10 md:p-12 text-center">
                 <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-l from-[#00b4d8] to-[#0077b6] rounded-2xl mb-6 shadow-xl shadow-[#00b4d8]/40 animate-bounce-soft">
                   <Phone className="h-10 w-10 text-white" />
                 </div>
                 <p className="text-lg text-slate-400 mb-4">للتواصل المباشر</p>
                 <a
                   href="tel:0505557816"
-                  className="text-5xl md:text-6xl font-black text-gradient hover:opacity-80 transition-opacity block"
+                  className="text-4xl sm:text-5xl md:text-6xl font-black text-gradient hover:opacity-80 transition-opacity block"
                   dir="ltr"
                 >
                   0505557816
