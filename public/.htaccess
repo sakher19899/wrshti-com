@@ -1,0 +1,37 @@
+# Generated for static Next.js export on Hostinger
+Options -MultiViews
+DirectorySlash Off
+ErrorDocument 404 /404.html
+RewriteEngine On
+
+# HTTPS and canonical host (www.wrshti.com)
+RewriteCond %{HTTP_HOST} ^wrshti\.com$ [NC]
+RewriteRule ^(.*)$ https://www.wrshti.com/$1 [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} ^(www\.)?wrshti\.com$ [NC]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Arabic URL aliases (pages are built in ASCII folders)
+RewriteRule ^خدمات/?$ /services [L]
+RewriteRule ^خدمات/([^/]+)$ /services/$1.html [L]
+RewriteRule ^مناطق/?$ /areas [L]
+RewriteRule ^مناطق/([^/]+)$ /areas/$1.html [L]
+
+# Strip trailing slash (Next.js default trailingSlash: false)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)/$ /$1 [R=308,L]
+
+# Directory with index.html (e.g. /) and extensionless pages -> .html
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*)$ $1/index.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|png|jpe?g|webp|avif|svg|ico|gif)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+</IfModule>

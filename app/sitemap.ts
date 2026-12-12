@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 import { services } from "@/lib/services-data"
 import { northAreas, westAreas } from "@/lib/areas-data"
 
+export const dynamic = 'force-static'
 const BASE = "https://www.wrshti.com"
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -5,20 +5,15 @@
 const enc = (s) => encodeURIComponent(s)
 
 const nextConfig = {
+  output: 'export',
+  trailingSlash: false,
   typescript: {
     ignoreBuildErrors: true,
   },
   images: {
     unoptimized: true,
   },
-  async rewrites() {
-    return [
-      { source: `/${enc("خدمات")}/:slug`, destination: "/services/:slug" },
-      { source: `/${enc("مناطق")}/:slug`, destination: "/areas/:slug" },
-      { source: "/خدمات/:slug", destination: "/services/:slug" },
-      { source: "/مناطق/:slug", destination: "/areas/:slug" },
-    ]
-  },
+  
 }
 
 export default nextConfig
